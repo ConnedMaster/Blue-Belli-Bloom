@@ -1,0 +1,18 @@
+# Local private assets & packager (never commit plaintext photos/copy)
+private_assets/
+*.jpg
+*.jpeg
+*.png
+*.webp
+vault.source.json
+encrypt_vault.mjs
+
+# Local drafts & handoff notes (kept out of published site)
+Message.txt
+deepseek_*.html
+deepseek_*.txt
+.env*
+
+# OS clutter
+Thumbs.db
+.DS_Store
