@@ -1833,6 +1833,54 @@
     z-index: 12;
     opacity: 0;
     pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: min(94vw, 560px);
+  }
+  .finale-garden-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(206, 238, 255, .86);
+    background: linear-gradient(135deg, rgba(20, 66, 122, .84), rgba(58, 138, 214, .9));
+    color: #f6fbff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 14.5px;
+    letter-spacing: .03em;
+    cursor: pointer;
+    box-shadow:
+      0 10px 28px rgba(14, 52, 102, .34),
+      0 0 22px rgba(132, 208, 255, .44),
+      inset 0 1px 0 rgba(255, 255, 255, .48);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform .18s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .finale-garden-btn:hover {
+    transform: translateY(-2px);
+    border-color: #ffffff;
+    box-shadow:
+      0 14px 34px rgba(14, 52, 102, .42),
+      0 0 28px rgba(154, 222, 255, .64),
+      inset 0 1px 0 rgba(255, 255, 255, .65);
+  }
+  .finale-garden-btn:active { transform: scale(.97); }
+  .finale-garden-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+  .finale-garden-icon {
+    font-style: normal;
+    color: #cfeaff;
+    text-shadow: 0 0 8px rgba(182, 230, 255, .85);
   }
   .finale-page.is-playing .finale-glitch-wrap {
     animation: glitchPromptIn .85s cubic-bezier(.2,.85,.3,1) 6.2s both;
@@ -2799,6 +2847,433 @@
     pointer-events: none;
     z-index: 40;
   }
+
+  /* =================================================================
+     WALKABLE 2.5D BLUE GARDEN (#gardenPage)
+     ================================================================= */
+  .garden-page {
+    position: fixed;
+    inset: 0;
+    z-index: 7;
+    overflow: hidden;
+    background: #040a1a;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .garden-page[hidden] { display: none !important; }
+  .garden-page:focus { outline: none; }
+
+  .garden-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+  .garden-canvas.is-dragging { cursor: grabbing; }
+  .garden-canvas.is-interactive { cursor: pointer; }
+
+  .garden-topbar {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .garden-topbar > * { pointer-events: auto; }
+
+  .garden-nav-group,
+  .garden-right-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .garden-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(196, 232, 255, .42);
+    background: linear-gradient(180deg, rgba(10, 26, 56, .68), rgba(16, 44, 86, .74));
+    color: #eef8ff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    cursor: pointer;
+    white-space: nowrap;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 22px rgba(4, 14, 34, .34), inset 0 1px 0 rgba(255, 255, 255, .24);
+    transition: transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .garden-pill:hover {
+    transform: translateY(-1px);
+    border-color: rgba(232, 248, 255, .85);
+    background: linear-gradient(180deg, rgba(18, 46, 92, .8), rgba(28, 72, 132, .86));
+    box-shadow: 0 10px 26px rgba(6, 22, 54, .44), 0 0 14px rgba(132, 206, 255, .3);
+  }
+  .garden-pill:active { transform: scale(.96); }
+  .garden-pill:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+  .garden-firefly-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 234, 162, .42);
+    background: rgba(12, 30, 62, .68);
+    color: #fff3c4;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(4, 14, 34, .3), 0 0 12px rgba(255, 222, 120, .2);
+    transition: transform .25s ease, opacity .25s ease;
+  }
+  .garden-firefly-badge.is-bump {
+    transform: scale(1.12);
+    box-shadow: 0 6px 18px rgba(4, 14, 34, .32), 0 0 22px rgba(255, 226, 130, .65);
+  }
+
+  .garden-trail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(190, 228, 255, .38);
+    background: rgba(8, 22, 48, .64);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(4, 12, 30, .32), inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .garden-trail-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 2px 4px;
+  }
+  .garden-trail-line {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    height: 2px;
+    transform: translateY(-50%);
+    background: rgba(176, 220, 255, .24);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .garden-trail-fill {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    height: 2px;
+    width: 0%;
+    max-width: calc(100% - 20px);
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, #76c8ff, #d6f0ff, #ffe89e);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(154, 222, 255, .75);
+    pointer-events: none;
+  }
+  .garden-wp {
+    position: relative;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(182, 224, 255, .65);
+    background: rgba(10, 28, 58, .92);
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .garden-wp:hover {
+    transform: scale(1.24);
+    border-color: #ffffff;
+  }
+  .garden-wp:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  .garden-wp.is-active {
+    background: #8fd4ff;
+    border-color: #ffffff;
+    box-shadow: 0 0 12px rgba(154, 224, 255, .95);
+    transform: scale(1.16);
+  }
+  .garden-wp.is-visited {
+    background: #ffe38e;
+    border-color: #fffaf0;
+    box-shadow: 0 0 12px rgba(255, 224, 128, .9);
+  }
+  .garden-wp-arch {
+    width: 16px;
+    height: 16px;
+    border-color: rgba(255, 232, 160, .8);
+  }
+  .garden-trail-pct {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(224, 244, 255, .86);
+    min-width: 30px;
+    text-align: right;
+  }
+
+  .garden-title-banner {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity .85s ease, transform .85s ease;
+    width: min(92vw, 440px);
+  }
+  .garden-title-banner.is-faded {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  .garden-title-heading {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 400;
+    color: #f4fbff;
+    text-shadow: 0 2px 16px rgba(12, 42, 92, .75), 0 0 24px rgba(152, 220, 255, .45);
+    letter-spacing: .02em;
+  }
+  .garden-title-sub {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: rgba(214, 238, 255, .88);
+    text-shadow: 0 1px 10px rgba(8, 26, 56, .85);
+    letter-spacing: .03em;
+  }
+
+  .garden-prompt-pill {
+    position: fixed;
+    left: 50%;
+    bottom: 108px;
+    transform: translateX(-50%) translateY(8px);
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 240, 188, .85);
+    background: linear-gradient(135deg, rgba(20, 56, 108, .86), rgba(44, 108, 178, .9));
+    color: #fffdf4;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 14.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 10px 28px rgba(6, 24, 56, .45),
+      0 0 24px rgba(154, 222, 255, .52),
+      inset 0 1px 0 rgba(255, 255, 255, .45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .28s ease, transform .28s ease, box-shadow .2s ease;
+  }
+  .garden-prompt-pill.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+  .garden-prompt-pill:hover {
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 14px 32px rgba(6, 24, 56, .52), 0 0 30px rgba(255, 232, 148, .62);
+  }
+  .garden-prompt-pill:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+  .garden-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: min(94vw, 440px);
+    pointer-events: none;
+  }
+  .garden-walk-dock {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(192, 230, 255, .42);
+    background: rgba(8, 22, 48, .68);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(4, 14, 34, .44), inset 0 1px 0 rgba(255, 255, 255, .2);
+    pointer-events: auto;
+  }
+  .garden-walk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(194, 232, 255, .45);
+    background: rgba(20, 52, 98, .72);
+    color: #f0f9ff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: none;
+    white-space: nowrap;
+    transition: transform .12s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .garden-walk-btn.is-primary {
+    padding: 9px 22px;
+    border-color: rgba(226, 246, 255, .86);
+    background: linear-gradient(135deg, #2b74c7, #59b0f2);
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(64, 156, 242, .45), inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  .garden-walk-btn:hover { transform: translateY(-1px); }
+  .garden-walk-btn:active,
+  .garden-walk-btn.is-held {
+    transform: scale(.96);
+    box-shadow: 0 0 20px rgba(142, 214, 255, .7);
+  }
+  .garden-walk-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+  .garden-hint {
+    margin: 0;
+    font-size: 11px;
+    color: rgba(214, 238, 255, .84);
+    text-align: center;
+    text-shadow: 0 1px 8px rgba(4, 14, 34, .88);
+    transition: opacity .6s ease;
+  }
+  .garden-hint.is-soft { opacity: .58; }
+
+  /* Frosted Moonlit Whisper / Arch Keepsake Modal */
+  .garden-note-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 14, 32, .52);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .garden-note-modal[hidden] { display: none !important; }
+
+  .garden-note-card {
+    position: relative;
+    width: min(92vw, 460px);
+    max-height: min(82vh, 540px);
+    overflow-y: auto;
+    padding: 26px 26px 22px;
+    border-radius: 22px;
+    border: 1px solid rgba(212, 240, 255, .76);
+    background: linear-gradient(168deg, rgba(16, 42, 82, .92), rgba(28, 70, 126, .92) 55%, rgba(20, 52, 98, .95));
+    color: #f4fbff;
+    text-align: center;
+    box-shadow:
+      0 26px 64px rgba(3, 12, 32, .58),
+      0 0 36px rgba(132, 208, 255, .3),
+      inset 0 1px 0 rgba(255, 255, 255, .42);
+    animation: gardenCardIn .32s cubic-bezier(.2, .85, .3, 1) both;
+  }
+  @keyframes gardenCardIn {
+    from { opacity: 0; transform: translateY(14px) scale(.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .garden-note-kicker {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #ffe8a3;
+  }
+  .garden-note-title {
+    margin: 0 0 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(20px, 3.6vw, 25px);
+    font-weight: 400;
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(138, 212, 255, .42);
+  }
+  .garden-note-body {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    line-height: 1.66;
+    color: rgba(236, 248, 255, .94);
+    white-space: pre-line;
+  }
+  .garden-note-sig {
+    margin: 0 0 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #cdeaff;
+  }
+  .garden-note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .garden-topbar { top: 10px; left: 10px; right: 10px; gap: 6px; }
+    .garden-pill { padding: 7px 11px; font-size: 11.5px; }
+    .garden-trail { order: 3; width: 100%; justify-content: center; padding: 5px 10px; }
+    .garden-title-banner { top: 106px; }
+    .garden-controls { bottom: 14px; }
+    .garden-prompt-pill { bottom: 98px; font-size: 13.5px; padding: 9px 16px; }
+    .garden-page.has-music-bar .garden-controls { bottom: 84px; }
+    .garden-page.has-music-bar .garden-prompt-pill { bottom: 164px; }
+    .garden-walk-btn { padding: 8px 14px; font-size: 12.5px; }
+    .garden-walk-btn.is-primary { padding: 8px 18px; }
+    .garden-note-card { padding: 22px 18px 18px; }
+    .finale-glitch-wrap { bottom: 16px; gap: 8px; }
+    .finale-garden-btn { padding: 9px 16px; font-size: 13.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .garden-note-card { animation: none; }
+    .garden-prompt-pill,
+    .garden-title-banner,
+    .garden-pill,
+    .garden-walk-btn,
+    .finale-garden-btn { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -3161,6 +3636,10 @@
     </div>
 
     <div class="finale-glitch-wrap" id="finaleGlitchWrap">
+      <button type="button" class="finale-garden-btn" id="finaleGardenBtn">
+        <span class="finale-garden-icon" aria-hidden="true">✿</span>
+        <span>Walk the Blue Garden</span>
+      </button>
       <button type="button" class="finale-glitch-btn" id="finaleGlitchBtn" data-text="wanna see it again?">
         <span id="finaleGlitchText">wanna see it again?</span>
         <span class="finale-glitch-cursor" aria-hidden="true"></span>
@@ -3187,7 +3666,7 @@
 
     <div class="retro-topbar">
       <button type="button" class="retro-nav-pill" id="retroBackHeart">← Back to heart</button>
-      <button type="button" class="retro-nav-pill" id="retroBackFinale">Blue garden</button>
+      <button type="button" class="retro-nav-pill" id="retroBackFinale">← Finale</button>
     </div>
 
     <div class="retro-window-shell">
@@ -3217,7 +3696,7 @@
             <span id="retroWindowTitle">Keepsake.exe</span>
           </span>
           <span class="retro-win-btns">
-            <button type="button" class="retro-win-btn" id="retroMinBtn" aria-label="Minimize to blue garden">_</button>
+            <button type="button" class="retro-win-btn" id="retroMinBtn" aria-label="Minimize to finale">_</button>
             <button type="button" class="retro-win-btn" id="retroCloseBtn" aria-label="Close to heart deck">×</button>
           </span>
         </div>
@@ -3332,12 +3811,77 @@
               <div class="retro-heart-pulse" aria-hidden="true">💙</div>
               <p class="retro-sub" id="retroCelebrateSub"></p>
               <div class="retro-btn-row">
-                <button type="button" class="win95-btn is-primary" id="retroDoneHeart">← Back to heart</button>
-                <button type="button" class="win95-btn" id="retroDoneFinale">Blue garden</button>
+                <button type="button" class="win95-btn is-primary" id="retroDoneFinale">Blue garden</button>
                 <button type="button" class="win95-btn" id="retroDoneReplay">Replay</button>
+                <button type="button" class="win95-btn" id="retroDoneHeart">← Back to heart</button>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WALKABLE 2.5D BLUE GARDEN (#garden) ============ -->
+  <section class="garden-page" id="gardenPage" aria-label="Interactive 2.5D Blue Garden walk through baby's breath and forget-me-nots" hidden inert>
+    <canvas class="garden-canvas" id="gardenCanvas" aria-label="Walkable blue garden path lined with baby's breath, forget-me-nots, glowing lanterns, fireflies, and Cinnamoroll under a flower arch"></canvas>
+
+    <div class="garden-topbar">
+      <div class="garden-nav-group">
+        <button type="button" class="garden-pill" id="gardenBackHeart">← Heart</button>
+        <button type="button" class="garden-pill" id="gardenBackFinale">← Finale</button>
+      </div>
+
+      <div class="garden-trail" role="navigation" aria-label="Garden trail waypoints">
+        <div class="garden-trail-track">
+          <span class="garden-trail-line" aria-hidden="true"></span>
+          <span class="garden-trail-fill" id="gardenTrailFill" aria-hidden="true"></span>
+          <button type="button" class="garden-wp is-active" data-wp="0" aria-label="Garden entrance"></button>
+          <button type="button" class="garden-wp" data-wp="1" aria-label="Lantern 1"></button>
+          <button type="button" class="garden-wp" data-wp="2" aria-label="Lantern 2"></button>
+          <button type="button" class="garden-wp" data-wp="3" aria-label="Lantern 3"></button>
+          <button type="button" class="garden-wp garden-wp-arch" data-wp="4" aria-label="Moonlit clearing and flower arch"></button>
+        </div>
+        <span class="garden-trail-pct" id="gardenTrailPct" aria-live="off">0%</span>
+      </div>
+
+      <div class="garden-right-group">
+        <span class="garden-firefly-badge" id="gardenFireflyBadge" aria-live="polite" hidden>
+          <span aria-hidden="true">✦</span>
+          <span id="gardenFireflyCount">0</span>
+        </span>
+        <button type="button" class="garden-pill" id="gardenReplayWalk">Replay walk</button>
+      </div>
+    </div>
+
+    <div class="garden-title-banner" id="gardenTitleBanner">
+      <h1 class="garden-title-heading" id="gardenTitleText">The Blue Garden</h1>
+      <p class="garden-title-sub" id="gardenSubtitleText">Stroll gently through baby's breath and forget-me-nots</p>
+    </div>
+
+    <button type="button" class="garden-prompt-pill" id="gardenActionPrompt">
+      <span aria-hidden="true">✦</span>
+      <span id="gardenActionPromptText">Inspect lantern</span>
+    </button>
+
+    <div class="garden-controls">
+      <div class="garden-walk-dock">
+        <button type="button" class="garden-walk-btn" id="gardenStepBackBtn" aria-label="Step back along the garden path">‹ Back</button>
+        <button type="button" class="garden-walk-btn is-primary" id="gardenWalkBtn" aria-label="Walk forward through the blue garden">Walk forward ›</button>
+      </div>
+      <p class="garden-hint" id="gardenHint">WASD / Arrows / Scroll to walk · Brush blooms · Tap fireflies &amp; lanterns</p>
+    </div>
+
+    <div class="garden-note-modal" id="gardenNoteModal" role="dialog" aria-modal="true" aria-labelledby="gardenNoteTitle" hidden inert>
+      <div class="garden-note-card">
+        <p class="garden-note-kicker" id="gardenNoteKicker"></p>
+        <h2 class="garden-note-title" id="gardenNoteTitle"></h2>
+        <p class="garden-note-body" id="gardenNoteBody"></p>
+        <p class="garden-note-sig" id="gardenNoteSig" hidden></p>
+        <div class="garden-note-actions" id="gardenNoteActions">
+          <button type="button" class="garden-walk-btn is-primary" id="gardenNoteContinue">Keep walking ›</button>
+          <button type="button" class="garden-pill" id="gardenNoteReplay" hidden>Replay walk</button>
+          <button type="button" class="garden-pill" id="gardenNoteHeart" hidden>← Back to heart</button>
         </div>
       </div>
     </div>
@@ -4406,8 +4950,12 @@
     return (hashStr || '') === '#retro';
   }
 
+  function isGardenHash(hashStr) {
+    return (hashStr || '') === '#garden';
+  }
+
   function hasSubRouteHash(hashStr) {
-    return isFinaleHash(hashStr) || isRetroHash(hashStr) || parseMemorySlotFromHash(hashStr) !== null;
+    return isFinaleHash(hashStr) || isRetroHash(hashStr) || isGardenHash(hashStr) || parseMemorySlotFromHash(hashStr) !== null;
   }
 
   function clearBlueBloom() {
@@ -5013,6 +5561,7 @@
       }
       clearFinaleScene();
       clearRetroEffects();
+      hideGardenSilently();
       retroPage.hidden = true;
       retroPage.inert = true;
       finalePage.hidden = true;
@@ -5634,6 +6183,7 @@
     const applyDom = () => {
       hideCornerVines();
       clearRetroEffects();
+      hideGardenSilently();
       retroPage.hidden = true;
       retroPage.inert = true;
       stage.hidden = true;
@@ -6338,6 +6888,7 @@
     const opts = options || {};
     buildRetroOverlapFlorals();
     clearRetroEffects();
+    hideGardenSilently();
     clearBlueBloom();
     clearFinaleScene();
     activeMemorySlot = null;
@@ -6396,6 +6947,10 @@
     clearRetroEffects();
     retroPage.hidden = true;
     retroPage.inert = true;
+    if (target === 'garden') {
+      openGarden({ updateHistory: opts.updateHistory !== false, reset: true });
+      return;
+    }
     if (target === 'finale') {
       openFinale({ updateHistory: opts.updateHistory !== false });
       return;
@@ -6537,8 +7092,2179 @@
     startRetroConfetti();
   });
   retroDoneHeart.addEventListener('click', () => closeRetro('heart', { updateHistory: true }));
-  retroDoneFinale.addEventListener('click', () => closeRetro('finale', { updateHistory: true }));
+  retroDoneFinale.addEventListener('click', () => closeRetro('garden', { updateHistory: true }));
   retroDoneReplay.addEventListener('click', () => openRetro({ updateHistory: false }));
+
+  /* ================================================================== */
+  /*  1e. WALKABLE 2.5D BLUE GARDEN (BABY'S BREATH & FORGET-ME-NOTS)    */
+  /* ================================================================== */
+  const DEFAULT_GARDEN_DATA = {
+    title: 'The Blue Garden',
+    subtitle: "Stroll gently through baby's breath and forget-me-nots",
+    lanterns: [
+      { z: 24, side: -1, kicker: 'Lantern I',   title: 'A Quiet Glow',    body: 'Soft blue blooms line the moonlit path.' },
+      { z: 52, side:  1, kicker: 'Lantern II',  title: 'Drifting Petals', body: 'Every gentle step brings the dawn a little closer.' },
+      { z: 76, side: -1, kicker: 'Lantern III', title: 'Almost There',    body: 'Just ahead, the flower arch glows beneath the morning sky.' }
+    ],
+    arch: {
+      kicker: '✦ Moonlit Clearing ✦',
+      title: 'Welcome to the Clearing',
+      body: 'Beneath baby’s breath and forget-me-nots, Cinnamoroll kept a seat warm for you.',
+      signature: 'Always 💙'
+    }
+  };
+  let GARDEN_DATA = DEFAULT_GARDEN_DATA;
+
+  const finaleGardenBtn        = document.getElementById('finaleGardenBtn');
+  const gardenPage             = document.getElementById('gardenPage');
+  const gardenCanvas           = document.getElementById('gardenCanvas');
+  const gardenBackHeart        = document.getElementById('gardenBackHeart');
+  const gardenBackFinale       = document.getElementById('gardenBackFinale');
+  const gardenReplayWalk       = document.getElementById('gardenReplayWalk');
+  const gardenTrailFill        = document.getElementById('gardenTrailFill');
+  const gardenTrailPct         = document.getElementById('gardenTrailPct');
+  const gardenWpBtns           = Array.from(document.querySelectorAll('.garden-wp'));
+  const gardenFireflyBadge     = document.getElementById('gardenFireflyBadge');
+  const gardenFireflyCountEl   = document.getElementById('gardenFireflyCount');
+  const gardenTitleBanner      = document.getElementById('gardenTitleBanner');
+  const gardenTitleText        = document.getElementById('gardenTitleText');
+  const gardenSubtitleText     = document.getElementById('gardenSubtitleText');
+  const gardenActionPrompt     = document.getElementById('gardenActionPrompt');
+  const gardenActionPromptText = document.getElementById('gardenActionPromptText');
+  const gardenStepBackBtn      = document.getElementById('gardenStepBackBtn');
+  const gardenWalkBtn          = document.getElementById('gardenWalkBtn');
+  const gardenHint             = document.getElementById('gardenHint');
+  const gardenNoteModal        = document.getElementById('gardenNoteModal');
+  const gardenNoteKicker       = document.getElementById('gardenNoteKicker');
+  const gardenNoteTitle        = document.getElementById('gardenNoteTitle');
+  const gardenNoteBody         = document.getElementById('gardenNoteBody');
+  const gardenNoteSig          = document.getElementById('gardenNoteSig');
+  const gardenNoteContinue     = document.getElementById('gardenNoteContinue');
+  const gardenNoteReplay       = document.getElementById('gardenNoteReplay');
+  const gardenNoteHeart        = document.getElementById('gardenNoteHeart');
+
+  const GARDEN_MAX_Z  = 91.5;
+  const GARDEN_ARCH_Z = 98.5;
+  const GARDEN_WP_Z   = [0, 19.5, 47.5, 71.5, 91.5];
+
+  let gardenCtx          = null;
+  let gardenRafId        = null;
+  let gardenLastTs       = 0;
+  let gardenClock        = 0;
+  let gardenW            = 0;
+  let gardenH            = 0;
+  let gardenDpr          = 1;
+  let gardenSprites      = null;
+  let gardenWorldReady   = false;
+
+  // Player & camera state
+  let gCamZ              = 0;
+  let gTargetZ           = 0;
+  let gVelZ              = 0;
+  let gLookYaw           = 0;
+  let gTargetYaw         = 0;
+  let gWalkPhase         = 0;
+  let gHoldForward       = false;
+  let gHoldBackward      = false;
+  let gKeys              = { up: false, down: false, left: false, right: false };
+  let gPointerDown       = false;
+  let gPointerMoved      = false;
+  let gPointerStartX     = 0;
+  let gPointerStartY     = 0;
+  let gPointerLastX      = 0;
+  let gPointerLastY      = 0;
+  let gPointerId         = null;
+  let gLastBrushPetalMs  = 0;
+  let gPromptTarget      = null; // { type: 'lantern', idx } | { type: 'arch' } | null
+  let gActiveModal       = null; // { type: 'lantern', idx } | { type: 'arch' } | null
+  let gGatheredCount     = 0;
+  let gBadgeBumpTimer    = null;
+
+  // World entities
+  let gStars             = [];
+  let gBushes            = [];
+  let gStones            = [];
+  let gPathPetals        = [];
+  let gFireflies         = [];
+  let gLanterns          = [];
+  let gParticles         = [];
+  let gArchHitbox        = { x: -999, y: -999, r: 0 };
+
+  function gardenPrng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function gClamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function gLerp(a, b, t) { return a + (b - a) * t; }
+  function gSmoothstep(t) {
+    const c = gClamp(t, 0, 1);
+    return c * c * (3 - 2 * c);
+  }
+  function gMixRgb(c1, c2, t) {
+    const k = gClamp(t, 0, 1);
+    const r = Math.round(c1[0] + (c2[0] - c1[0]) * k);
+    const g = Math.round(c1[1] + (c2[1] - c1[1]) * k);
+    const b = Math.round(c1[2] + (c2[2] - c1[2]) * k);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+  function gMixRgbAlpha(c1, c2, t, a) {
+    const k = gClamp(t, 0, 1);
+    const r = Math.round(c1[0] + (c2[0] - c1[0]) * k);
+    const g = Math.round(c1[1] + (c2[1] - c1[1]) * k);
+    const b = Math.round(c1[2] + (c2[2] - c1[2]) * k);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a.toFixed(3) + ')';
+  }
+  function gMix3(c0, c1, c2, t) {
+    if (t <= 0.5) return gMixRgb(c0, c1, t * 2);
+    return gMixRgb(c1, c2, (t - 0.5) * 2);
+  }
+
+  function gardenPathX(z) {
+    const straighten = z <= 72 ? 1 : Math.max(0, 1 - (z - 72) / 18);
+    const s = gSmoothstep(straighten);
+    return (Math.sin(z * 0.068) * 1.48 + Math.sin(z * 0.031 + 0.9) * 0.62) * s;
+  }
+
+  function gardenPathHalfWidth(z) {
+    const clearing = z <= 84 ? 0 : gSmoothstep((z - 84) / 11);
+    return 1.04 + clearing * 2.45;
+  }
+
+  function syncGardenUI() {
+    const data = GARDEN_DATA || DEFAULT_GARDEN_DATA;
+    if (gardenTitleText) gardenTitleText.textContent = data.title || DEFAULT_GARDEN_DATA.title;
+    if (gardenSubtitleText) gardenSubtitleText.textContent = data.subtitle || DEFAULT_GARDEN_DATA.subtitle;
+    if (gardenWorldReady) syncGardenLanternData();
+  }
+
+  function syncGardenMusicBarOffset() {
+    if (!gardenPage || !nowPlaying) return;
+    gardenPage.classList.toggle('has-music-bar', nowPlaying.classList.contains('visible'));
+  }
+
+  function drawForgetMeNotBlossom(ctx, x, y, r, rot, tint) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+
+    // Luminous twilight petal aura
+    const glow = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 1.45);
+    glow.addColorStop(0, 'rgba(174, 228, 255, 0.34)');
+    glow.addColorStop(1, 'rgba(120, 198, 255, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 1.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 5 rounded heart-tipped sky-blue petals
+    const outerCol = tint === 0 ? '#9ed8ff' : (tint === 1 ? '#b8e4ff' : '#7ec6ff');
+    const innerCol = tint === 0 ? '#3f93ea' : (tint === 1 ? '#57a8f2' : '#2e7cd8');
+    for (let p = 0; p < 5; p++) {
+      ctx.save();
+      ctx.rotate((p * Math.PI * 2) / 5);
+      const pg = ctx.createLinearGradient(0, 0, 0, -r * 1.05);
+      pg.addColorStop(0, innerCol);
+      pg.addColorStop(0.55, outerCol);
+      pg.addColorStop(1, '#e8f7ff');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.08);
+      ctx.bezierCurveTo(-r * 0.56, -r * 0.36, -r * 0.52, -r * 1.06, -r * 0.08, -r * 1.02);
+      ctx.quadraticCurveTo(0, -r * 0.92, r * 0.08, -r * 1.02);
+      ctx.bezierCurveTo(r * 0.52, -r * 1.06, r * 0.56, -r * 0.36, 0, -r * 0.08);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+      ctx.lineWidth = Math.max(0.6, r * 0.05);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Tiny crisp 5-lobe ivory inner corona ring
+    ctx.fillStyle = '#ffffff';
+    for (let p = 0; p < 5; p++) {
+      const a = (p * Math.PI * 2) / 5 - Math.PI / 2;
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * r * 0.24, Math.sin(a) * r * 0.24, r * 0.13, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Warm buttercup-gold eye + white specular dot
+    const cg = ctx.createRadialGradient(-r * 0.05, -r * 0.05, r * 0.02, 0, 0, r * 0.24);
+    cg.addColorStop(0, '#fffce6');
+    cg.addColorStop(0.55, '#ffe074');
+    cg.addColorStop(1, '#d99924');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function buildGardenSprites() {
+    if (gardenSprites) return gardenSprites;
+    const rnd = gardenPrng(20270101);
+    const fmn = [];
+    const bb = [];
+    const grass = [];
+
+    // 4 rich Blue Forget-Me-Not clump sprites
+    for (let v = 0; v < 4; v++) {
+      const c = document.createElement('canvas');
+      c.width = 220;
+      c.height = 250;
+      const g = c.getContext('2d');
+      const cx = 110;
+      const baseY = 240;
+
+      // Soft lance-shaped twilight-sage foliage behind stems
+      const leafCount = 7 + (v % 2);
+      for (let i = 0; i < leafCount; i++) {
+        const ang = -Math.PI * 0.5 + (i / (leafCount - 1) - 0.5) * 1.65 + (rnd() - 0.5) * 0.18;
+        const len = 62 + rnd() * 54;
+        const tipX = cx + Math.cos(ang) * len;
+        const tipY = baseY + Math.sin(ang) * len;
+        const nx = -Math.sin(ang);
+        const ny = Math.cos(ang);
+        const wid = 13 + rnd() * 8;
+        const lg = g.createLinearGradient(cx, baseY, tipX, tipY);
+        lg.addColorStop(0, '#143c44');
+        lg.addColorStop(0.55, '#256764');
+        lg.addColorStop(1, '#4ca294');
+        g.fillStyle = lg;
+        g.beginPath();
+        g.moveTo(cx, baseY);
+        g.quadraticCurveTo(cx + Math.cos(ang) * len * 0.45 + nx * wid, baseY + Math.sin(ang) * len * 0.45 + ny * wid, tipX, tipY);
+        g.quadraticCurveTo(cx + Math.cos(ang) * len * 0.45 - nx * wid, baseY + Math.sin(ang) * len * 0.45 - ny * wid, cx, baseY);
+        g.fill();
+      }
+
+      // Curved stems & 5-petal blue forget-me-nots
+      const stems = 6 + (v % 3);
+      const blossoms = [];
+      for (let i = 0; i < stems; i++) {
+        const spread = (i / (stems - 1) - 0.5) * 1.18 + (rnd() - 0.5) * 0.14;
+        const h = 112 + rnd() * 88;
+        const endX = cx + Math.sin(spread) * (46 + rnd() * 54);
+        const endY = baseY - h;
+        const ctrlX = cx + (endX - cx) * 0.35 + (rnd() - 0.5) * 26;
+        const ctrlY = baseY - h * 0.56;
+
+        g.strokeStyle = i % 2 === 0 ? '#2b736c' : '#3d8f82';
+        g.lineWidth = 2.4;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(cx + (rnd() - 0.5) * 12, baseY);
+        g.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
+        g.stroke();
+
+        // Main blossom + 1-2 sister florets along the curved stem
+        blossoms.push({ x: endX, y: endY, r: 16 + rnd() * 8, rot: rnd() * Math.PI * 2, tint: (i + v) % 3 });
+        if (rnd() > 0.25) {
+          const sx = gLerp(ctrlX, endX, 0.58) + (rnd() - 0.5) * 22;
+          const sy = gLerp(ctrlY, endY, 0.58) + (rnd() - 0.5) * 16;
+          blossoms.push({ x: sx, y: sy, r: 11 + rnd() * 5.5, rot: rnd() * Math.PI * 2, tint: (i + 1) % 3 });
+        }
+        // Tiny blue teardrop bud near crown
+        const bx = endX + (rnd() - 0.5) * 18;
+        const by = endY - 12 - rnd() * 10;
+        g.fillStyle = '#a8dcff';
+        g.beginPath();
+        g.ellipse(bx, by, 3.6, 5.2, rnd() * 0.6 - 0.3, 0, Math.PI * 2);
+        g.fill();
+      }
+      blossoms.sort((a, b) => a.y - b.y);
+      blossoms.forEach(b => drawForgetMeNotBlossom(g, b.x, b.y, b.r, b.rot, b.tint));
+      fmn.push(c);
+    }
+
+    // 4 airy Baby's Breath (Gypsophila) luminous cloud sprays
+    for (let v = 0; v < 4; v++) {
+      const c = document.createElement('canvas');
+      c.width = 240;
+      c.height = 260;
+      const g = c.getContext('2d');
+      const cx = 120;
+      const baseY = 250;
+
+      // Soft airy mist cloud behind tiny gypsophila florets
+      const cloudGlow = g.createRadialGradient(cx, 108, 12, cx, 114, 96);
+      cloudGlow.addColorStop(0, 'rgba(232, 248, 255, 0.26)');
+      cloudGlow.addColorStop(0.6, 'rgba(176, 224, 255, 0.12)');
+      cloudGlow.addColorStop(1, 'rgba(130, 200, 255, 0)');
+      g.fillStyle = cloudGlow;
+      g.beginPath();
+      g.arc(cx, 110, 96, 0, Math.PI * 2);
+      g.fill();
+
+      const florets = [];
+      const mainBranches = 5 + (v % 2);
+      for (let b = 0; b < mainBranches; b++) {
+        const ang = -Math.PI * 0.5 + (b / (mainBranches - 1) - 0.5) * 1.15;
+        const midX = cx + Math.cos(ang) * (76 + rnd() * 24);
+        const midY = baseY + Math.sin(ang) * (92 + rnd() * 32);
+
+        g.strokeStyle = 'rgba(116, 174, 166, 0.72)';
+        g.lineWidth = 1.6;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(cx + (rnd() - 0.5) * 10, baseY);
+        g.quadraticCurveTo(cx + (midX - cx) * 0.45, baseY - 54, midX, midY);
+        g.stroke();
+
+        // Delicate forked twigs
+        const subCount = 6 + Math.floor(rnd() * 4);
+        for (let s = 0; s < subCount; s++) {
+          const sa = ang + (rnd() - 0.5) * 1.25;
+          const sl = 34 + rnd() * 62;
+          const tx = midX + Math.cos(sa) * sl;
+          const ty = midY + Math.sin(sa) * sl;
+          g.strokeStyle = 'rgba(156, 206, 202, 0.58)';
+          g.lineWidth = 1.05;
+          g.beginPath();
+          g.moveTo(midX, midY);
+          g.lineTo(tx, ty);
+          g.stroke();
+
+          florets.push({ x: tx, y: ty, r: 4.0 + rnd() * 3.2, tint: rnd() });
+          if (rnd() > 0.35) {
+            florets.push({
+              x: tx + (rnd() - 0.5) * 14,
+              y: ty + (rnd() - 0.5) * 12,
+              r: 3.1 + rnd() * 2.4,
+              tint: rnd()
+            });
+          }
+        }
+      }
+
+      // Render crisp tiny 5-dot ivory / ice-blue baby's breath blossoms
+      florets.forEach(f => {
+        const halo = g.createRadialGradient(f.x, f.y, 0.5, f.x, f.y, f.r * 2.3);
+        halo.addColorStop(0, f.tint > 0.45 ? 'rgba(255,255,255,0.62)' : 'rgba(202,236,255,0.58)');
+        halo.addColorStop(1, 'rgba(196,232,255,0)');
+        g.fillStyle = halo;
+        g.beginPath();
+        g.arc(f.x, f.y, f.r * 2.3, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = f.tint > 0.35 ? '#ffffff' : '#dff3ff';
+        for (let p = 0; p < 5; p++) {
+          const a = (p * Math.PI * 2) / 5 + f.tint * 3;
+          g.beginPath();
+          g.arc(f.x + Math.cos(a) * f.r * 0.45, f.y + Math.sin(a) * f.r * 0.45, f.r * 0.46, 0, Math.PI * 2);
+          g.fill();
+        }
+        g.fillStyle = f.tint > 0.6 ? '#fff6cf' : '#c6e8ff';
+        g.beginPath();
+        g.arc(f.x, f.y, f.r * 0.28, 0, Math.PI * 2);
+        g.fill();
+      });
+
+      bb.push(c);
+    }
+
+    // 2 twilight-sage meadow grass tufts
+    for (let v = 0; v < 2; v++) {
+      const c = document.createElement('canvas');
+      c.width = 160;
+      c.height = 140;
+      const g = c.getContext('2d');
+      const cx = 80;
+      const baseY = 134;
+      for (let i = 0; i < 11; i++) {
+        const spread = (i / 10 - 0.5) * 1.45;
+        const h = 44 + rnd() * 68;
+        const tx = cx + Math.sin(spread) * (34 + rnd() * 38);
+        const ty = baseY - h;
+        g.strokeStyle = i % 2 === 0 ? '#184b54' : '#2c7274';
+        g.lineWidth = 2.6 + rnd() * 1.4;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(cx + (rnd() - 0.5) * 18, baseY);
+        g.quadraticCurveTo(cx + (tx - cx) * 0.35, baseY - h * 0.62, tx, ty);
+        g.stroke();
+      }
+      grass.push(c);
+    }
+
+    // Crisp translucent crescent moon sprite (true destination-out cutout, zero dark disc)
+    const moonCanvas = document.createElement('canvas');
+    moonCanvas.width = 160;
+    moonCanvas.height = 160;
+    const mg = moonCanvas.getContext('2d');
+    const moonGrad = mg.createRadialGradient(64, 68, 10, 80, 80, 56);
+    moonGrad.addColorStop(0, '#ffffff');
+    moonGrad.addColorStop(0.7, '#eef8ff');
+    moonGrad.addColorStop(1, '#cbe7ff');
+    mg.fillStyle = moonGrad;
+    mg.beginPath();
+    mg.arc(80, 80, 52, 0, Math.PI * 2);
+    mg.fill();
+    mg.globalCompositeOperation = 'destination-out';
+    mg.beginPath();
+    mg.arc(102, 71, 45, 0, Math.PI * 2);
+    mg.fill();
+    mg.globalCompositeOperation = 'source-over';
+
+    gardenSprites = { fmn, bb, grass, moon: moonCanvas };
+    return gardenSprites;
+  }
+
+  function syncGardenLanternData() {
+    const src = (GARDEN_DATA && Array.isArray(GARDEN_DATA.lanterns) && GARDEN_DATA.lanterns.length)
+      ? GARDEN_DATA.lanterns
+      : DEFAULT_GARDEN_DATA.lanterns;
+    gLanterns = src.map((item, idx) => {
+      const prev = gLanterns[idx];
+      const z = typeof item.z === 'number' ? item.z : (24 + idx * 26);
+      const side = item.side === 1 ? 1 : -1;
+      return {
+        idx,
+        z,
+        side,
+        wx: gardenPathX(z) + side * 1.56,
+        kicker: item.kicker || ('Lantern ' + (idx + 1)),
+        title: item.title || '',
+        body: item.body || '',
+        visited: prev ? prev.visited : false,
+        sx: -999,
+        sy: -999,
+        sr: 0
+      };
+    });
+  }
+
+  function initGardenWorld() {
+    if (gardenWorldReady) return;
+    buildGardenSprites();
+    const rnd = gardenPrng(99173);
+
+    // 95 deterministic sky stars
+    gStars = [];
+    for (let i = 0; i < 95; i++) {
+      gStars.push({
+        nx: rnd(),
+        ny: rnd() * 0.41,
+        r: 0.75 + rnd() * 1.55,
+        phase: rnd() * Math.PI * 2,
+        speed: 0.9 + rnd() * 2.1,
+        tint: rnd() > 0.78 ? '#fff3cc' : (rnd() > 0.4 ? '#d4eeff' : '#ffffff')
+      });
+    }
+
+    // 36 smooth stepping stones + 68 fallen blue petals along the winding path
+    gStones = [];
+    for (let i = 0; i < 36; i++) {
+      const z = 1.8 + i * 2.68 + (rnd() - 0.5) * 0.55;
+      gStones.push({
+        wz: z,
+        wx: gardenPathX(z) + (i % 2 === 0 ? -0.24 : 0.24) + (rnd() - 0.5) * 0.26,
+        rx: 0.28 + rnd() * 0.14,
+        ry: 0.14 + rnd() * 0.06
+      });
+    }
+
+    gPathPetals = [];
+    for (let i = 0; i < 68; i++) {
+      const z = 1.2 + rnd() * 96;
+      gPathPetals.push({
+        wz: z,
+        wx: gardenPathX(z) + (rnd() - 0.5) * gardenPathHalfWidth(z) * 1.75,
+        r: 0.045 + rnd() * 0.04,
+        rot: rnd() * Math.PI,
+        col: rnd() > 0.42 ? '#8ed0ff' : '#eef8ff'
+      });
+    }
+
+    // ~290 lush flower clumps lining both sides of the path + clearing ring
+    gBushes = [];
+    for (let z = 1.8; z <= 101; z += 0.68) {
+      const cx = gardenPathX(z);
+      const hw = gardenPathHalfWidth(z);
+      for (let side = -1; side <= 1; side += 2) {
+        // Inner border bloom (forget-me-not & baby's breath alternating lushly)
+        const distInner = hw + 0.16 + rnd() * 0.92;
+        const innerKind = rnd() > 0.42 ? 'fmn' : 'bb';
+        gBushes.push({
+          wx: cx + side * distInner,
+          wz: z + (rnd() - 0.5) * 0.45,
+          side,
+          kind: innerKind,
+          spriteIdx: Math.floor(rnd() * 4),
+          scale: innerKind === 'bb' ? (0.86 + rnd() * 0.42) : (0.76 + rnd() * 0.36),
+          flip: rnd() > 0.5 ? -1 : 1,
+          phase: rnd() * Math.PI * 2,
+          brushAngle: 0,
+          brushVel: 0,
+          shimmer: 0,
+          hitX: -999,
+          hitY: -999,
+          hitR: 0
+        });
+
+        // Mid meadow lush clouds (baby's breath billowing behind forget-me-nots)
+        if (rnd() > 0.22) {
+          const distMid = hw + 1.35 + rnd() * 2.9;
+          const midKind = rnd() > 0.46 ? 'bb' : (rnd() > 0.22 ? 'fmn' : 'grass');
+          gBushes.push({
+            wx: cx + side * distMid,
+            wz: z + (rnd() - 0.5) * 0.8,
+            side,
+            kind: midKind,
+            spriteIdx: Math.floor(rnd() * (midKind === 'grass' ? 2 : 4)),
+            scale: midKind === 'bb' ? (1.1 + rnd() * 0.52) : (0.9 + rnd() * 0.44),
+            flip: rnd() > 0.5 ? -1 : 1,
+            phase: rnd() * Math.PI * 2,
+            brushAngle: 0,
+            brushVel: 0,
+            shimmer: 0,
+            hitX: -999,
+            hitY: -999,
+            hitR: 0
+          });
+        }
+
+        // Far horizon meadow tufts
+        if (rnd() > 0.58) {
+          const distFar = hw + 4.4 + rnd() * 5.2;
+          const farKind = rnd() > 0.5 ? 'bb' : 'fmn';
+          gBushes.push({
+            wx: cx + side * distFar,
+            wz: z + (rnd() - 0.5) * 1.1,
+            side,
+            kind: farKind,
+            spriteIdx: Math.floor(rnd() * 4),
+            scale: 1.2 + rnd() * 0.55,
+            flip: rnd() > 0.5 ? -1 : 1,
+            phase: rnd() * Math.PI * 2,
+            brushAngle: 0,
+            brushVel: 0,
+            shimmer: 0,
+            hitX: -999,
+            hitY: -999,
+            hitR: 0
+          });
+        }
+      }
+    }
+
+    // Extra lush framing flowers right around the moonlit arch clearing
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 15) * Math.PI;
+      const rad = 3.5 + (i % 3) * 0.75;
+      const wx = Math.cos(a) * rad * 1.22;
+      const wz = GARDEN_ARCH_Z + Math.sin(a) * 2.2 - 0.6;
+      if (Math.abs(wx) < 2.25 && wz < GARDEN_ARCH_Z + 0.6) continue;
+      gBushes.push({
+        wx,
+        wz,
+        side: wx < 0 ? -1 : 1,
+        kind: i % 2 === 0 ? 'bb' : 'fmn',
+        spriteIdx: i % 4,
+        scale: 1.0 + rnd() * 0.35,
+        flip: i % 2 === 0 ? 1 : -1,
+        phase: rnd() * Math.PI * 2,
+        brushAngle: 0,
+        brushVel: 0,
+        shimmer: 0,
+        hitX: -999,
+        hitY: -999,
+        hitR: 0
+      });
+    }
+
+    // 28 interactive drifting fireflies
+    gFireflies = [];
+    for (let i = 0; i < 28; i++) {
+      const wz = 4.5 + (i / 27) * 91 + (rnd() - 0.5) * 2.2;
+      const side = i % 2 === 0 ? -1 : 1;
+      const wx = gardenPathX(wz) + side * (0.65 + rnd() * 2.6);
+      gFireflies.push({
+        homeWx: wx,
+        homeWy: 0.65 + rnd() * 1.65,
+        homeWz: wz,
+        wx,
+        wy: 0.65 + rnd() * 1.65,
+        wz,
+        phase: rnd() * Math.PI * 2,
+        speed: 0.8 + rnd() * 0.9,
+        gold: i % 3 !== 0,
+        gathered: false,
+        orbitIdx: 0,
+        sx: -999,
+        sy: -999
+      });
+    }
+
+    // Ambient floating petals
+    gParticles = [];
+    for (let i = 0; i < 26; i++) {
+      gParticles.push({
+        kind: 'ambient',
+        x: rnd() * 1440,
+        y: rnd() * 900,
+        vx: 10 + rnd() * 18,
+        vy: 14 + rnd() * 20,
+        rot: rnd() * Math.PI * 2,
+        vrot: (rnd() - 0.5) * 1.6,
+        size: 3.4 + rnd() * 3.8,
+        col: rnd() > 0.42 ? '#a2daff' : '#ffffff',
+        life: 1,
+        maxLife: 1
+      });
+    }
+
+    syncGardenLanternData();
+    gardenWorldReady = true;
+  }
+
+  function resetGardenProgress() {
+    initGardenWorld();
+    gCamZ = 0;
+    gTargetZ = 0;
+    gVelZ = 0;
+    gLookYaw = 0;
+    gTargetYaw = 0;
+    gWalkPhase = 0;
+    gHoldForward = false;
+    gHoldBackward = false;
+    gKeys = { up: false, down: false, left: false, right: false };
+    gGatheredCount = 0;
+    gLanterns.forEach(l => { l.visited = false; });
+    gFireflies.forEach(f => {
+      f.gathered = false;
+      f.wx = f.homeWx;
+      f.wy = f.homeWy;
+      f.wz = f.homeWz;
+    });
+    if (gardenFireflyBadge) gardenFireflyBadge.hidden = true;
+    if (gardenFireflyCountEl) gardenFireflyCountEl.textContent = '0';
+    if (gardenTitleBanner) gardenTitleBanner.classList.remove('is-faded');
+    if (gardenHint) gardenHint.classList.remove('is-soft');
+    closeGardenNoteModal({ restoreFocus: false });
+    updateGardenHud();
+  }
+
+  function spawnGardenBurst(sx, sy, count, mode) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = mode === 'spark' ? (35 + Math.random() * 85) : (22 + Math.random() * 68);
+      gParticles.push({
+        kind: mode === 'spark' ? 'spark' : 'petal',
+        x: sx + (Math.random() - 0.5) * 12,
+        y: sy + (Math.random() - 0.5) * 12,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd - (mode === 'spark' ? 18 : 34),
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 4.2,
+        size: mode === 'spark' ? (2.2 + Math.random() * 2.6) : (3.6 + Math.random() * 4.2),
+        col: mode === 'spark'
+          ? (i % 2 === 0 ? '#ffe796' : '#bce6ff')
+          : (i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#9ad8ff' : '#d6f0ff')),
+        life: 0,
+        maxLife: mode === 'spark' ? (0.65 + Math.random() * 0.45) : (1.35 + Math.random() * 0.95)
+      });
+    }
+    if (gParticles.length > 180) {
+      gParticles.splice(26, gParticles.length - 180);
+    }
+  }
+
+  function resizeGardenCanvas() {
+    if (!gardenCanvas) return;
+    gardenDpr = Math.min(window.devicePixelRatio || 1, 2);
+    gardenW = Math.max(320, window.innerWidth);
+    gardenH = Math.max(320, window.innerHeight);
+    gardenCanvas.width = Math.round(gardenW * gardenDpr);
+    gardenCanvas.height = Math.round(gardenH * gardenDpr);
+    gardenCtx = gardenCanvas.getContext('2d');
+    if (gardenHint) {
+      gardenHint.textContent = gardenW <= 600
+        ? 'Hold to walk · Drag to look · Brush blooms · Tap fireflies'
+        : 'WASD / Arrows / Scroll to walk · Brush blooms · Tap fireflies & lanterns';
+    }
+  }
+
+  function projectGardenPoint(wx, wy, wz, camX, horizonX, horizonY, focalX, focalY) {
+    const dz = wz - gCamZ;
+    const denom = dz + 2.2;
+    if (denom <= 0.15) return null;
+    const sxScale = focalX / denom;
+    const syScale = focalY / denom;
+    return {
+      dz,
+      x: horizonX + (wx - camX) * sxScale,
+      y: horizonY + (1.62 - wy) * syScale,
+      sx: sxScale,
+      sy: syScale
+    };
+  }
+
+  function drawGardenLantern(ctx, l, proj, progress, reduced) {
+    const s = proj.sy;
+    const alpha = gClamp(1 - (proj.dz - 36) / 14, 0, 1);
+    if (alpha <= 0.02) return;
+
+    const swing = reduced ? 0 : Math.sin(gardenClock * 1.85 + l.idx * 2.1) * 0.06;
+    const poleH = 1.98 * s;
+    const hookSpan = -l.side * 0.34 * s;
+    const baseX = proj.x;
+    const baseY = proj.y;
+    const topY = baseY - poleH;
+    const hangX = baseX + hookSpan;
+    const hangY = topY + 0.24 * s;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Slender dark-blue wrought-iron shepherd hook
+    ctx.strokeStyle = gMixRgb([26, 48, 78], [46, 76, 114], progress);
+    ctx.lineWidth = Math.max(1.4, 0.052 * s);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(baseX, baseY);
+    ctx.lineTo(baseX, topY + 0.18 * s);
+    ctx.quadraticCurveTo(baseX, topY - 0.12 * s, hangX, topY + 0.06 * s);
+    ctx.lineTo(hangX, hangY);
+    ctx.stroke();
+
+    // Hanging glowing lantern body
+    ctx.translate(hangX, hangY);
+    ctx.rotate(swing);
+    const lw = 0.26 * s;
+    const lh = 0.38 * s;
+    const cy = lh * 0.52;
+
+    // Wide ambient sky-gold lantern aura
+    const pulse = reduced ? 1 : (0.92 + 0.1 * Math.sin(gardenClock * 2.8 + l.idx));
+    const haloR = Math.max(16, 1.15 * s * pulse);
+    const halo = ctx.createRadialGradient(0, cy, lh * 0.06, 0, cy, haloR);
+    if (l.visited) {
+      halo.addColorStop(0, 'rgba(255, 240, 178, 0.62)');
+      halo.addColorStop(0.45, 'rgba(148, 218, 255, 0.32)');
+      halo.addColorStop(1, 'rgba(120, 198, 255, 0)');
+    } else {
+      halo.addColorStop(0, 'rgba(218, 245, 255, 0.72)');
+      halo.addColorStop(0.42, 'rgba(116, 202, 255, 0.38)');
+      halo.addColorStop(1, 'rgba(92, 178, 255, 0)');
+    }
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(0, cy, haloR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cap
+    ctx.fillStyle = '#203d66';
+    ctx.beginPath();
+    ctx.moveTo(-lw * 0.68, lh * 0.12);
+    ctx.lineTo(0, -lh * 0.08);
+    ctx.lineTo(lw * 0.68, lh * 0.12);
+    ctx.closePath();
+    ctx.fill();
+
+    // Glowing glass chamber
+    const glass = ctx.createRadialGradient(0, cy, lh * 0.04, 0, cy, lh * 0.55);
+    glass.addColorStop(0, '#fffef2');
+    glass.addColorStop(0.55, l.visited ? '#ffe9a6' : '#c6ecff');
+    glass.addColorStop(1, l.visited ? '#85c4f4' : '#58aef5');
+    ctx.fillStyle = glass;
+    ctx.beginPath();
+    ctx.moveTo(-lw * 0.52, lh * 0.12);
+    ctx.lineTo(lw * 0.52, lh * 0.12);
+    ctx.lineTo(lw * 0.38, lh * 0.92);
+    ctx.lineTo(-lw * 0.38, lh * 0.92);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.lineWidth = Math.max(0.8, 0.025 * s);
+    ctx.stroke();
+
+    // Subtle pulsing interactive ring beacon on unvisited lanterns
+    if (!l.visited && proj.dz < 28) {
+      const ringT = reduced ? 0.45 : ((gardenClock * 0.55 + l.idx * 0.33) % 1);
+      ctx.strokeStyle = 'rgba(220, 245, 255, ' + ((1 - ringT) * 0.65).toFixed(3) + ')';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(0, cy, lh * (0.65 + ringT * 1.15), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+
+    // Update interactive hitbox in screen pixels
+    if (proj.dz > 0.8 && proj.dz < 32) {
+      l.sx = hangX;
+      l.sy = hangY + cy;
+      l.sr = Math.max(36, Math.min(82, lh * 1.35));
+    } else {
+      l.sx = -999;
+      l.sy = -999;
+      l.sr = 0;
+    }
+  }
+
+  function drawGardenCinnamorollOnBench(ctx, cx, seatY, s, reduced) {
+    const unit = s * 0.0115; // scaled cleanly so Cinnamoroll is ~1.35 world units tall
+    const earBob = reduced ? 0 : Math.sin(gardenClock * 2.2) * 0.08;
+    const blinkCycle = reduced ? 1 : (gardenClock % 4.3);
+    const isBlink = blinkCycle > 4.14;
+
+    ctx.save();
+    ctx.translate(cx, seatY - 38 * unit);
+
+    // Gentle shadow beneath plush body on stone bench
+    ctx.fillStyle = 'rgba(26, 62, 108, 0.24)';
+    ctx.beginPath();
+    ctx.ellipse(0, 38 * unit, 32 * unit, 7 * unit, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Curled little cinnamon-roll tail peeking on right
+    ctx.fillStyle = '#f8fcff';
+    ctx.strokeStyle = '#9fc4e2';
+    ctx.lineWidth = Math.max(1, 1.8 * unit);
+    ctx.beginPath();
+    ctx.arc(28 * unit, 22 * unit, 11 * unit, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(28 * unit, 22 * unit, 5.2 * unit, 0.4, Math.PI * 1.75);
+    ctx.stroke();
+
+    // Iconic long floppy ears gently bobbing
+    function drawEar(dir) {
+      ctx.save();
+      ctx.translate(dir * 32 * unit, -14 * unit);
+      ctx.rotate(dir * (0.28 + earBob));
+      const eg = ctx.createLinearGradient(0, -10 * unit, dir * 56 * unit, 26 * unit);
+      eg.addColorStop(0, '#ffffff');
+      eg.addColorStop(1, '#e6f4ff');
+      ctx.fillStyle = eg;
+      ctx.strokeStyle = '#b4d6f0';
+      ctx.lineWidth = Math.max(0.9, 1.5 * unit);
+      ctx.beginPath();
+      ctx.moveTo(0, -8 * unit);
+      ctx.bezierCurveTo(dir * 30 * unit, -16 * unit, dir * 68 * unit, 6 * unit, dir * 62 * unit, 24 * unit);
+      ctx.bezierCurveTo(dir * 54 * unit, 38 * unit, dir * 18 * unit, 28 * unit, 0, 8 * unit);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawEar(-1);
+    drawEar(1);
+
+    // Chubby snow-white seated body
+    const bodyGrad = ctx.createLinearGradient(0, -4 * unit, 0, 40 * unit);
+    bodyGrad.addColorStop(0, '#ffffff');
+    bodyGrad.addColorStop(1, '#e8f5ff');
+    ctx.fillStyle = bodyGrad;
+    ctx.strokeStyle = '#bad9f2';
+    ctx.lineWidth = Math.max(0.9, 1.4 * unit);
+    ctx.beginPath();
+    ctx.ellipse(0, 20 * unit, 27 * unit, 22 * unit, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cute dangling little feet resting on bench edge
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(-13 * unit, 37 * unit, 9 * unit, 6.2 * unit, -0.15, 0, Math.PI * 2);
+    ctx.ellipse(13 * unit, 37 * unit, 9 * unit, 6.2 * unit, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Big fluffy round head
+    const headGrad = ctx.createLinearGradient(0, -44 * unit, 0, 14 * unit);
+    headGrad.addColorStop(0, '#ffffff');
+    headGrad.addColorStop(0.8, '#f8fcff');
+    headGrad.addColorStop(1, '#e8f5ff');
+    ctx.fillStyle = headGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, -14 * unit, 39 * unit, 30 * unit, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Rosy pastel cheeks
+    ctx.fillStyle = 'rgba(255, 168, 198, 0.72)';
+    ctx.beginPath();
+    ctx.ellipse(-25 * unit, -7 * unit, 7.6 * unit, 4.1 * unit, 0, 0, Math.PI * 2);
+    ctx.ellipse(25 * unit, -7 * unit, 7.6 * unit, 4.1 * unit, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Wide-set sky-blue blinking eyes
+    if (isBlink) {
+      ctx.strokeStyle = '#3888d4';
+      ctx.lineWidth = Math.max(1.2, 2.2 * unit);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(-16 * unit, -13 * unit, 4.8 * unit, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(16 * unit, -13 * unit, 4.8 * unit, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.stroke();
+    } else {
+      const eyeGrad = ctx.createLinearGradient(0, -20 * unit, 0, -8 * unit);
+      eyeGrad.addColorStop(0, '#1e6ec0');
+      eyeGrad.addColorStop(0.6, '#3c9ef0');
+      eyeGrad.addColorStop(1, '#78ceff');
+      ctx.fillStyle = eyeGrad;
+      ctx.beginPath();
+      ctx.ellipse(-16 * unit, -14 * unit, 4.3 * unit, 6.0 * unit, 0, 0, Math.PI * 2);
+      ctx.ellipse(16 * unit, -14 * unit, 4.3 * unit, 6.0 * unit, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-17.4 * unit, -16.4 * unit, 1.7 * unit, 0, Math.PI * 2);
+      ctx.arc(14.6 * unit, -16.4 * unit, 1.7 * unit, 0, Math.PI * 2);
+      ctx.arc(-14.6 * unit, -11.6 * unit, 0.9 * unit, 0, Math.PI * 2);
+      ctx.arc(17.4 * unit, -11.6 * unit, 0.9 * unit, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Tiny cute ω smile
+    ctx.strokeStyle = '#5b82ab';
+    ctx.lineWidth = Math.max(1, 2.0 * unit);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-6 * unit, -9 * unit);
+    ctx.quadraticCurveTo(-3 * unit, -4.5 * unit, 0, -8.2 * unit);
+    ctx.quadraticCurveTo(3 * unit, -4.5 * unit, 6 * unit, -9 * unit);
+    ctx.stroke();
+
+    // Little paws hugging a glowing blue forget-me-not
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#bad9f2';
+    ctx.lineWidth = Math.max(0.9, 1.3 * unit);
+    ctx.beginPath();
+    ctx.ellipse(-11 * unit, 18 * unit, 8.2 * unit, 5.5 * unit, 0.3, 0, Math.PI * 2);
+    ctx.ellipse(11 * unit, 18 * unit, 8.2 * unit, 5.5 * unit, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    drawForgetMeNotBlossom(ctx, 0, 16 * unit, 11.5 * unit, reduced ? 0 : Math.sin(gardenClock * 1.4) * 0.12, 0);
+
+    // Gentle floating pastel-blue hearts when near the clearing
+    if (!reduced && gCamZ >= 70) {
+      for (let h = 0; h < 2; h++) {
+        const ht = (gardenClock * 0.42 + h * 0.5) % 1;
+        const hx = (h === 0 ? -36 : 36) * unit + Math.sin(ht * 6 + h) * 6 * unit;
+        const hy = (-42 - ht * 36) * unit;
+        const ha = Math.sin(ht * Math.PI) * 0.85;
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.scale(unit * 0.85, unit * 0.85);
+        ctx.globalAlpha *= ha;
+        ctx.fillStyle = h === 0 ? '#92d6ff' : '#c4e8ff';
+        ctx.beginPath();
+        ctx.moveTo(0, 3);
+        ctx.bezierCurveTo(0, -2, -7, -4, -8, 1);
+        ctx.bezierCurveTo(-9, 6, -3, 10, 0, 13);
+        ctx.bezierCurveTo(3, 10, 9, 6, 8, 1);
+        ctx.bezierCurveTo(7, -4, 0, -2, 0, 3);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawDestinationClearing(ctx, proj, progress, reduced) {
+    const s = proj.sy;
+    const alpha = gClamp(1 - (proj.dz - 52) / 16, 0, 1);
+    if (alpha <= 0.02) {
+      gArchHitbox.r = 0;
+      return;
+    }
+
+    const cx = proj.x;
+    const groundY = proj.y;
+    const archHalfW = 2.45 * s;
+    const archH = 4.35 * s;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // 1. Radiant moonlit-dawn sanctuary halo behind the arch
+    const halo = ctx.createRadialGradient(cx, groundY - archH * 0.52, s * 0.25, cx, groundY - archH * 0.52, archHalfW * 1.9);
+    halo.addColorStop(0, gMixRgbAlpha([176, 226, 255], [255, 248, 226], progress, 0.52));
+    halo.addColorStop(0.5, gMixRgbAlpha([112, 188, 248], [190, 232, 255], progress, 0.24));
+    halo.addColorStop(1, 'rgba(120, 198, 255, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, groundY - archH * 0.52, archHalfW * 1.9, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Woven botanical willow arch frame
+    const drawArchRib = (offset, width, color) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = Math.max(1.5, width * s);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - archHalfW + offset * s, groundY + 0.06 * s);
+      ctx.bezierCurveTo(
+        cx - archHalfW * 1.04 + offset * s, groundY - archH * 0.78,
+        cx - archHalfW * 0.55, groundY - archH + offset * s,
+        cx, groundY - archH + offset * s
+      );
+      ctx.bezierCurveTo(
+        cx + archHalfW * 0.55, groundY - archH + offset * s,
+        cx + archHalfW * 1.04 - offset * s, groundY - archH * 0.78,
+        cx + archHalfW - offset * s, groundY + 0.06 * s
+      );
+      ctx.stroke();
+    };
+    drawArchRib(0, 0.14, '#24585c');
+    drawArchRib(-0.08, 0.075, '#3b827d');
+    drawArchRib(0.08, 0.065, '#5ca89a');
+
+    // 3. Dense baby's breath & blue forget-me-not garland woven along the arch curve
+    const sprites = buildGardenSprites();
+    const archSteps = 21;
+    for (let i = 0; i <= archSteps; i++) {
+      const u = i / archSteps;
+      const ang = Math.PI * (1 - u); // left base -> crown -> right base
+      const ax = cx + Math.cos(ang) * archHalfW * (0.98 + 0.04 * Math.sin(i * 2.3));
+      const ay = groundY - Math.sin(ang) * archH * 0.99;
+      const spSize = (0.85 + 0.25 * Math.sin(i * 1.7)) * s;
+
+      // Airy baby's breath puffs along outer rim
+      const bbSprite = sprites.bb[i % sprites.bb.length];
+      ctx.save();
+      ctx.translate(ax, ay);
+      ctx.rotate(Math.cos(ang) * 0.55);
+      ctx.drawImage(bbSprite, -spSize * 0.62, -spSize * 0.72, spSize * 1.24, spSize * 1.32);
+      ctx.restore();
+
+      // Luminous blue forget-me-nots nestled over the baby's breath
+      if (i % 1 === 0) {
+        const blR = (0.21 + 0.07 * ((i * 7) % 3)) * s;
+        const jx = Math.cos(i * 3.1) * 0.16 * s;
+        const jy = Math.sin(i * 2.7) * 0.14 * s;
+        drawForgetMeNotBlossom(ctx, ax + jx, ay + jy, blR, i * 0.7, i % 3);
+      }
+    }
+
+    // 4. Twinkling fairy-light droplets hanging softly under the arch crown
+    for (let d = -3; d <= 3; d++) {
+      const frac = d / 4.2;
+      const dx = cx + frac * archHalfW * 0.85;
+      const topY = groundY - Math.sqrt(Math.max(0.05, 1 - frac * frac)) * archH * 0.96;
+      const dropLen = (0.42 + (3 - Math.abs(d)) * 0.14) * s;
+      const sway = reduced ? 0 : Math.sin(gardenClock * 1.6 + d) * 0.05 * s;
+      ctx.strokeStyle = 'rgba(220, 244, 255, 0.45)';
+      ctx.lineWidth = Math.max(0.7, 0.018 * s);
+      ctx.beginPath();
+      ctx.moveTo(dx, topY);
+      ctx.lineTo(dx + sway, topY + dropLen);
+      ctx.stroke();
+
+      const tw = reduced ? 0.9 : (0.65 + 0.35 * Math.sin(gardenClock * 3.1 + d * 1.3));
+      const dg = ctx.createRadialGradient(dx + sway, topY + dropLen, 0.5, dx + sway, topY + dropLen, 0.18 * s);
+      dg.addColorStop(0, 'rgba(255, 252, 224, ' + tw.toFixed(2) + ')');
+      dg.addColorStop(0.5, 'rgba(176, 232, 255, ' + (tw * 0.5).toFixed(2) + ')');
+      dg.addColorStop(1, 'rgba(140, 212, 255, 0)');
+      ctx.fillStyle = dg;
+      ctx.beginPath();
+      ctx.arc(dx + sway, topY + dropLen, 0.18 * s, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 5. Little carved moonlit stone bench centered beneath the arch
+    const benchW = 2.08 * s;
+    const benchH = 0.62 * s;
+    const seatY = groundY - benchH;
+
+    // Bench ground shadow
+    ctx.fillStyle = 'rgba(8, 22, 48, 0.38)';
+    ctx.beginPath();
+    ctx.ellipse(cx, groundY + 0.04 * s, benchW * 0.56, 0.16 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sculpted stone legs
+    const stoneLegGrad = ctx.createLinearGradient(0, seatY, 0, groundY);
+    stoneLegGrad.addColorStop(0, '#c8dff4');
+    stoneLegGrad.addColorStop(1, '#7c9ec2');
+    ctx.fillStyle = stoneLegGrad;
+    ctx.fillRect(cx - benchW * 0.38, seatY + 0.08 * s, 0.22 * s, benchH - 0.08 * s);
+    ctx.fillRect(cx + benchW * 0.16, seatY + 0.08 * s, 0.22 * s, benchH - 0.08 * s);
+
+    // Carved stone seat slab with top moonlit highlight
+    const seatGrad = ctx.createLinearGradient(0, seatY - 0.08 * s, 0, seatY + 0.16 * s);
+    seatGrad.addColorStop(0, '#f2f9ff');
+    seatGrad.addColorStop(0.55, '#cde4f8');
+    seatGrad.addColorStop(1, '#8fb2d4');
+    ctx.fillStyle = seatGrad;
+    ctx.beginPath();
+    ctx.roundRect(cx - benchW * 0.5, seatY - 0.06 * s, benchW, 0.22 * s, Math.max(2, 0.07 * s));
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+    ctx.lineWidth = Math.max(0.8, 0.022 * s);
+    ctx.stroke();
+
+    // 6. Animated Cinnamoroll sitting on the stone bench
+    drawGardenCinnamorollOnBench(ctx, cx, seatY - 0.02 * s, s, reduced);
+
+    ctx.restore();
+
+    // Record interactive hitbox on Cinnamoroll + bench
+    if (proj.dz > 2 && proj.dz < 30) {
+      gArchHitbox.x = cx;
+      gArchHitbox.y = seatY - 0.55 * s;
+      gArchHitbox.r = Math.max(46, 1.25 * s);
+    } else {
+      gArchHitbox.r = 0;
+    }
+  }
+
+  function renderGardenFrame(dt) {
+    if (!gardenCtx || !gardenW || !gardenH) return;
+    const ctx = gardenCtx;
+    const W = gardenW;
+    const H = gardenH;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const progress = gClamp(gCamZ / GARDEN_MAX_Z, 0, 1);
+
+    ctx.save();
+    ctx.scale(gardenDpr, gardenDpr);
+
+    // Camera coordinates & perspective constants
+    const headBob = reduced ? 0 : Math.sin(gWalkPhase) * Math.min(1, Math.abs(gVelZ) * 0.16) * 4.2;
+    const camX = gardenPathX(gCamZ) + gLookYaw * 0.72;
+    const horizonX = W * 0.5 - gLookYaw * W * 0.085;
+    const horizonY = H * 0.43 + headBob * 0.35;
+    const focalY = H * 0.82;
+    const focalX = Math.max(W * 0.56, Math.min(W, H) * 0.86);
+
+    // ---- 1. SKY: STARRY MIDNIGHT -> PERIWINKLE BLUE HOUR -> SOFT DAWN ----
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY + 26);
+    skyGrad.addColorStop(0,   gMix3([4, 10, 26],   [14, 34, 78],   [36, 82, 146],  progress));
+    skyGrad.addColorStop(0.54, gMix3([10, 26, 58], [34, 74, 134],  [88, 152, 218], progress));
+    skyGrad.addColorStop(0.88, gMix3([24, 58, 106],[96, 158, 224], [194, 230, 255], progress));
+    skyGrad.addColorStop(1,   gMix3([36, 78, 130], [132, 192, 242],[246, 240, 232], progress));
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, horizonY + 28);
+
+    // Soft sunrise / moonrise radial glow right at the vanishing horizon
+    const glowX = horizonX + (gardenPathX(Math.min(GARDEN_ARCH_Z, gCamZ + 22)) - camX) * 14;
+    const glowR = Math.max(W, H) * (0.36 + progress * 0.24);
+    const horGlow = ctx.createRadialGradient(glowX, horizonY + 6, 8, glowX, horizonY + 6, glowR);
+    horGlow.addColorStop(0, gMixRgbAlpha([126, 196, 255], [255, 246, 224], progress, 0.28 + progress * 0.34));
+    horGlow.addColorStop(0.45, gMixRgbAlpha([74, 142, 220], [186, 228, 255], progress, 0.16 + progress * 0.2));
+    horGlow.addColorStop(1, 'rgba(120, 190, 255, 0)');
+    ctx.fillStyle = horGlow;
+    ctx.fillRect(0, 0, W, horizonY + 40);
+
+    // Twinkling stars (bright at midnight entrance, gently fading as dawn arrives)
+    const starVis = gClamp(1.05 - progress * 0.78, 0.15, 1);
+    gStars.forEach(st => {
+      const tw = reduced ? 0.85 : (0.55 + 0.45 * Math.sin(gardenClock * st.speed + st.phase));
+      const sx = ((st.nx * W - gLookYaw * 24) % W + W) % W;
+      const sy = st.ny * H;
+      if (sy > horizonY - 4) return;
+      ctx.globalAlpha = starVis * tw;
+      ctx.fillStyle = st.tint;
+      ctx.beginPath();
+      ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    // Crescent moon gliding softly across upper sky (true transparent cutout)
+    const sprites = buildGardenSprites();
+    const isNarrow = W <= 600;
+    const moonX = W * (isNarrow ? 0.8 : 0.76) - gLookYaw * 34 - progress * W * 0.07;
+    const moonY = H * ((isNarrow ? 0.205 : 0.15) + progress * 0.045);
+    const moonR = Math.min(W, H) * (isNarrow ? 0.056 : 0.042);
+    const moonAlpha = gClamp(1 - progress * 0.45, 0.42, 1);
+    ctx.save();
+    ctx.globalAlpha = moonAlpha;
+    const mGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.2, moonX, moonY, moonR * 3.4);
+    mGlow.addColorStop(0, 'rgba(232, 247, 255, 0.46)');
+    mGlow.addColorStop(0.5, 'rgba(154, 214, 255, 0.16)');
+    mGlow.addColorStop(1, 'rgba(120, 190, 255, 0)');
+    ctx.fillStyle = mGlow;
+    ctx.beginPath();
+    ctx.arc(moonX, moonY, moonR * 3.4, 0, Math.PI * 2);
+    ctx.fill();
+    const moonDrawSize = moonR * (160 / 52);
+    ctx.drawImage(sprites.moon, moonX - moonDrawSize * 0.5, moonY - moonDrawSize * 0.5, moonDrawSize, moonDrawSize);
+    ctx.restore();
+
+    // Soft feathered dawn mist clouds as you walk deeper
+    if (progress > 0.12) {
+      const cAlpha = gSmoothstep((progress - 0.12) / 0.65) * 0.46;
+      const cRgb = [
+        Math.round(gLerp(166, 246, progress)),
+        Math.round(gLerp(212, 251, progress)),
+        Math.round(gLerp(252, 255, progress))
+      ];
+      ctx.save();
+      for (let i = 0; i < 4; i++) {
+        const cx = ((W * (0.14 + i * 0.27) + (reduced ? 0 : gardenClock * (2.6 + i * 0.8))) % (W + 340)) - 170 - gLookYaw * 28;
+        const cy = horizonY - H * (0.075 + (i % 2) * 0.08);
+        const rw = (isNarrow ? 92 : 145) + (i % 3) * 44;
+        const rh = (isNarrow ? 26 : 34) + (i % 2) * 10;
+        const puffs = [
+          [0, 0, 1, 1],
+          [-0.44, 0.16, 0.64, 0.72],
+          [0.46, 0.14, 0.62, 0.74],
+          [-0.18, -0.22, 0.56, 0.68],
+          [0.2, -0.18, 0.52, 0.66]
+        ];
+        for (let p = 0; p < puffs.length; p++) {
+          const px = cx + puffs[p][0] * rw;
+          const py = cy + puffs[p][1] * rh;
+          const prx = rw * puffs[p][2];
+          const pry = rh * puffs[p][3];
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.scale(1, pry / prx);
+          const cg = ctx.createRadialGradient(0, 0, prx * 0.08, 0, 0, prx);
+          cg.addColorStop(0, 'rgba(' + cRgb[0] + ',' + cRgb[1] + ',' + cRgb[2] + ',' + (cAlpha * 0.78).toFixed(3) + ')');
+          cg.addColorStop(0.55, 'rgba(' + cRgb[0] + ',' + cRgb[1] + ',' + cRgb[2] + ',' + (cAlpha * 0.34).toFixed(3) + ')');
+          cg.addColorStop(1, 'rgba(' + cRgb[0] + ',' + cRgb[1] + ',' + cRgb[2] + ',0)');
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.arc(0, 0, prx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    // Gentle rolling distant twilight-dawn valley hills softening the horizon
+    const hillShift = gLookYaw * W * 0.05;
+    ctx.save();
+    ctx.fillStyle = gMixRgbAlpha([16, 40, 74], [104, 162, 206], progress, 0.55);
+    ctx.beginPath();
+    ctx.moveTo(-40, horizonY + 8);
+    ctx.bezierCurveTo(W * 0.16 - hillShift, horizonY - H * 0.075, W * 0.34 - hillShift, horizonY - H * 0.045, W * 0.52 - hillShift, horizonY - H * 0.014);
+    ctx.bezierCurveTo(W * 0.72 - hillShift, horizonY - H * 0.068, W * 0.88 - hillShift, horizonY - H * 0.08, W + 40, horizonY - H * 0.025);
+    ctx.lineTo(W + 40, horizonY + 12);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = gMixRgbAlpha([14, 38, 66], [82, 140, 178], progress, 0.72);
+    ctx.beginPath();
+    ctx.moveTo(-40, horizonY + 8);
+    ctx.bezierCurveTo(W * 0.12 - hillShift * 1.35, horizonY - H * 0.044, W * 0.30 - hillShift * 1.35, horizonY - H * 0.012, W * 0.48 - hillShift * 1.35, horizonY - H * 0.004);
+    ctx.bezierCurveTo(W * 0.68 - hillShift * 1.35, horizonY - H * 0.02, W * 0.84 - hillShift * 1.35, horizonY - H * 0.052, W + 40, horizonY - H * 0.016);
+    ctx.lineTo(W + 40, horizonY + 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // ---- 2. MEADOW GROUND + HORIZON MIST ----
+    const groundGrad = ctx.createLinearGradient(0, horizonY - 2, 0, H);
+    groundGrad.addColorStop(0,   gMix3([16, 40, 68], [32, 74, 108], [76, 134, 166], progress));
+    groundGrad.addColorStop(0.28, gMix3([11, 29, 52], [22, 56, 82], [44, 92, 112], progress));
+    groundGrad.addColorStop(1,   gMix3([6, 18, 34],  [14, 38, 56],  [26, 62, 78],  progress));
+    ctx.fillStyle = groundGrad;
+    ctx.fillRect(0, horizonY - 2, W, H - horizonY + 4);
+
+    // ---- 3. CONTINUOUS WINDING MOONLIT PATH (ZERO STRIP SEAMS) ----
+    const pathSamples = 58;
+    const minDz = 0.08;
+    const maxDz = 48;
+    const leftPts = [];
+    const rightPts = [];
+    const innerL = [];
+    const innerR = [];
+    for (let i = 0; i <= pathSamples; i++) {
+      const t = i / pathSamples;
+      const dz = minDz + (maxDz - minDz) * t * t;
+      const z = gCamZ + dz;
+      if (z > GARDEN_ARCH_Z + 4.5) break;
+      const cx = gardenPathX(z);
+      const hw = gardenPathHalfWidth(z);
+      const pL = projectGardenPoint(cx - hw, 0, z, camX, horizonX, horizonY, focalX, focalY);
+      const pR = projectGardenPoint(cx + hw, 0, z, camX, horizonX, horizonY, focalX, focalY);
+      if (!pL || !pR) continue;
+      leftPts.push(pL);
+      rightPts.push(pR);
+      innerL.push({ x: gLerp(pL.x, pR.x, 0.24), y: pL.y });
+      innerR.push({ x: gLerp(pL.x, pR.x, 0.76), y: pR.y });
+    }
+    if (leftPts.length >= 2) {
+      const farY = leftPts[leftPts.length - 1].y;
+      const nearY = leftPts[0].y;
+      const pathGrad = ctx.createLinearGradient(0, farY, 0, nearY);
+      pathGrad.addColorStop(0, gMixRgbAlpha([46, 84, 128], [164, 214, 244], progress, 0.26));
+      pathGrad.addColorStop(0.55, gMixRgbAlpha([44, 80, 122], [150, 202, 238], progress, 0.48));
+      pathGrad.addColorStop(1, gMixRgbAlpha([38, 70, 110], [136, 192, 232], progress, 0.62));
+      ctx.fillStyle = pathGrad;
+      ctx.beginPath();
+      ctx.moveTo(leftPts[0].x, leftPts[0].y);
+      for (let i = 1; i < leftPts.length; i++) ctx.lineTo(leftPts[i].x, leftPts[i].y);
+      for (let i = rightPts.length - 1; i >= 0; i--) ctx.lineTo(rightPts[i].x, rightPts[i].y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Continuous center moonlight sheen
+      const sheenGrad = ctx.createLinearGradient(0, farY, 0, nearY);
+      sheenGrad.addColorStop(0, gMixRgbAlpha([128, 192, 248], [238, 249, 255], progress, 0.08));
+      sheenGrad.addColorStop(1, gMixRgbAlpha([128, 192, 248], [238, 249, 255], progress, 0.2));
+      ctx.fillStyle = sheenGrad;
+      ctx.beginPath();
+      ctx.moveTo(innerL[0].x, innerL[0].y);
+      for (let i = 1; i < innerL.length; i++) ctx.lineTo(innerL[i].x, innerL[i].y);
+      for (let i = innerR.length - 1; i >= 0; i--) ctx.lineTo(innerR[i].x, innerR[i].y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Stepping stones
+    for (let i = 0; i < gStones.length; i++) {
+      const st = gStones[i];
+      const dz = st.wz - gCamZ;
+      if (dz < 0.35 || dz > 38) continue;
+      const p = projectGardenPoint(st.wx, 0, st.wz, camX, horizonX, horizonY, focalX, focalY);
+      if (!p) continue;
+      const alpha = gClamp(1 - dz / 38, 0, 1) * 0.56;
+      ctx.fillStyle = gMixRgbAlpha([112, 162, 206], [220, 238, 252], progress, alpha);
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, st.rx * p.sx, st.ry * p.sy * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Fallen petals resting on the path
+    for (let i = 0; i < gPathPetals.length; i++) {
+      const fp = gPathPetals[i];
+      const dz = fp.wz - gCamZ;
+      if (dz < 0.35 || dz > 26) continue;
+      const p = projectGardenPoint(fp.wx, 0.01, fp.wz, camX, horizonX, horizonY, focalX, focalY);
+      if (!p) continue;
+      ctx.save();
+      ctx.globalAlpha = gClamp(1 - dz / 26, 0, 1) * 0.72;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(fp.rot);
+      ctx.fillStyle = fp.col;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, fp.r * p.sx, fp.r * p.sy * 0.48, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Soft horizon mist veil blending distant meadow into sky
+    const mistGrad = ctx.createLinearGradient(0, horizonY - 26, 0, horizonY + 58);
+    mistGrad.addColorStop(0, 'rgba(140, 204, 255, 0)');
+    mistGrad.addColorStop(0.48, gMixRgbAlpha([92, 158, 224], [226, 244, 255], progress, 0.34));
+    mistGrad.addColorStop(1, 'rgba(140, 204, 255, 0)');
+    ctx.fillStyle = mistGrad;
+    ctx.fillRect(0, horizonY - 26, W, 86);
+
+    // ---- 4. PAINTER'S ALGORITHM DEPTH-SORTED WORLD OBJECTS ----
+    const drawList = [];
+
+    // Destination arch + bench + Cinnamoroll
+    const archDz = GARDEN_ARCH_Z - gCamZ;
+    if (archDz > 1.8 && archDz < 68) {
+      const ap = projectGardenPoint(0, 0, GARDEN_ARCH_Z, camX, horizonX, horizonY, focalX, focalY);
+      if (ap) drawList.push({ type: 'arch', dz: archDz, proj: ap });
+    } else {
+      gArchHitbox.r = 0;
+    }
+
+    // 3 glowing memory lanterns
+    for (let i = 0; i < gLanterns.length; i++) {
+      const l = gLanterns[i];
+      const dz = l.z - gCamZ;
+      if (dz > 0.4 && dz < 48) {
+        const lp = projectGardenPoint(l.wx, 0, l.z, camX, horizonX, horizonY, focalX, focalY);
+        if (lp) drawList.push({ type: 'lantern', dz, proj: lp, item: l });
+      } else {
+        l.sx = -999; l.sy = -999; l.sr = 0;
+      }
+    }
+
+    // Flower clumps (baby's breath, forget-me-nots, meadow grass)
+    for (let i = 0; i < gBushes.length; i++) {
+      const b = gBushes[i];
+      // Spring physics for brushable sway
+      if (!reduced) {
+        const springK = 26;
+        const damp = 5.4;
+        b.brushVel += (-springK * b.brushAngle - damp * b.brushVel) * dt;
+        b.brushAngle += b.brushVel * dt;
+        b.shimmer = Math.max(0, b.shimmer - dt * 1.45);
+      } else {
+        b.brushAngle = 0;
+        b.brushVel = 0;
+        b.shimmer = Math.max(0, b.shimmer - dt * 2.2);
+      }
+
+      const dz = b.wz - gCamZ;
+      if (dz < 0.25 || dz > 42) {
+        b.hitR = 0;
+        continue;
+      }
+
+      // Auto-part foreground blooms gently when walking closely past them
+      if (!reduced && Math.abs(gVelZ) > 0.4 && dz < 3.1 && Math.abs(b.wx - camX) < 2.2) {
+        b.brushVel += b.side * 0.22 * dt * Math.min(2.5, Math.abs(gVelZ));
+        if (Math.random() < dt * 0.75 && b.hitR > 16) {
+          spawnGardenBurst(b.hitX, b.hitY - b.hitR * 0.4, 1, 'petal');
+        }
+      }
+
+      const bp = projectGardenPoint(b.wx, 0, b.wz, camX, horizonX, horizonY, focalX, focalY);
+      if (!bp) { b.hitR = 0; continue; }
+      const approxW = 1.95 * b.scale * bp.sy;
+      if (bp.x < -approxW || bp.x > W + approxW) {
+        b.hitR = 0;
+        continue;
+      }
+      drawList.push({ type: 'bush', dz, proj: bp, item: b });
+    }
+
+    // Interactive fireflies (wild + gathered companions)
+    for (let i = 0; i < gFireflies.length; i++) {
+      const f = gFireflies[i];
+      if (!reduced) {
+        if (f.gathered) {
+          const atClearing = gCamZ >= 82;
+          const orbA = gardenClock * (0.7 + (f.orbitIdx % 4) * 0.14) + f.orbitIdx * 1.45;
+          const tx = atClearing
+            ? Math.cos(orbA) * (1.8 + (f.orbitIdx % 3) * 0.55)
+            : gardenPathX(Math.min(GARDEN_ARCH_Z - 1, gCamZ + 3.4 + (f.orbitIdx % 5) * 0.9)) + Math.sin(orbA) * 1.25;
+          const ty = atClearing
+            ? 1.2 + Math.sin(orbA * 1.3 + f.phase) * 0.95 + (f.orbitIdx % 3) * 0.45
+            : 0.95 + Math.sin(gardenClock * 1.8 + f.phase) * 0.45;
+          const tz = atClearing
+            ? GARDEN_ARCH_Z - 0.8 + Math.sin(orbA * 0.7) * 1.4
+            : Math.min(GARDEN_ARCH_Z - 0.8, gCamZ + 2.8 + (f.orbitIdx % 5) * 0.95);
+          f.wx += (tx - f.wx) * Math.min(1, dt * 2.4);
+          f.wy += (ty - f.wy) * Math.min(1, dt * 2.4);
+          f.wz += (tz - f.wz) * Math.min(1, dt * 2.4);
+        } else {
+          f.wx = f.homeWx + Math.sin(gardenClock * f.speed + f.phase) * 0.48;
+          f.wy = f.homeWy + Math.sin(gardenClock * (f.speed * 1.3) + f.phase * 1.7) * 0.28;
+          f.wz = f.homeWz + Math.cos(gardenClock * (f.speed * 0.7) + f.phase) * 0.35;
+        }
+      }
+      const dz = f.wz - gCamZ;
+      if (dz > 0.5 && dz < 36) {
+        const fp = projectGardenPoint(f.wx, f.wy, f.wz, camX, horizonX, horizonY, focalX, focalY);
+        if (fp) drawList.push({ type: 'firefly', dz, proj: fp, item: f });
+      } else {
+        f.sx = -999; f.sy = -999;
+      }
+    }
+
+    // Painter's sort: farthest -> nearest
+    drawList.sort((a, b) => b.dz - a.dz);
+
+    for (let i = 0; i < drawList.length; i++) {
+      const entry = drawList[i];
+      if (entry.type === 'arch') {
+        drawDestinationClearing(ctx, entry.proj, progress, reduced);
+      } else if (entry.type === 'lantern') {
+        drawGardenLantern(ctx, entry.item, entry.proj, progress, reduced);
+      } else if (entry.type === 'bush') {
+        const b = entry.item;
+        const p = entry.proj;
+        const arr = b.kind === 'bb' ? sprites.bb : (b.kind === 'fmn' ? sprites.fmn : sprites.grass);
+        const img = arr[b.spriteIdx % arr.length];
+        const worldH = b.kind === 'bb' ? 1.82 : (b.kind === 'fmn' ? 1.48 : 0.92);
+        const drawH = worldH * b.scale * p.sy;
+        const drawW = drawH * (img.width / img.height);
+
+        const farFade = gClamp(1 - (entry.dz - 28) / 14, 0, 1);
+        const nearFade = entry.dz < 0.75 ? gClamp((entry.dz - 0.25) / 0.5, 0, 1) : 1;
+        const alpha = farFade * nearFade;
+        if (alpha <= 0.02) { b.hitR = 0; continue; }
+
+        const wind = reduced ? 0 : Math.sin(gardenClock * 1.35 + b.phase + b.wz * 0.14) * 0.055;
+        const sway = gClamp(wind + b.brushAngle, -0.52, 0.52);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y + drawH * 0.04);
+        ctx.rotate(sway);
+        ctx.scale(b.flip, 1);
+        ctx.drawImage(img, -drawW * 0.5, -drawH, drawW, drawH);
+
+        // Soft luminous highlight when brushed by pointer or walking closely
+        if (b.shimmer > 0.02) {
+          const shG = ctx.createRadialGradient(0, -drawH * 0.56, drawW * 0.05, 0, -drawH * 0.56, drawW * 0.54);
+          shG.addColorStop(0, 'rgba(220, 246, 255, ' + (b.shimmer * 0.5).toFixed(3) + ')');
+          shG.addColorStop(1, 'rgba(154, 222, 255, 0)');
+          ctx.fillStyle = shG;
+          ctx.beginPath();
+          ctx.arc(0, -drawH * 0.56, drawW * 0.54, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Store screen hitbox for interactive brushing & clicking
+        b.hitX = p.x;
+        b.hitY = p.y - drawH * 0.52;
+        b.hitR = drawW * 0.44;
+      } else if (entry.type === 'firefly') {
+        const f = entry.item;
+        const p = entry.proj;
+        const fade = gClamp(1 - entry.dz / 36, 0, 1);
+        const pulse = reduced ? 0.9 : (0.58 + 0.42 * Math.sin(gardenClock * 3.8 + f.phase));
+        const r = Math.max(3.5, Math.min(22, (f.gathered ? 0.24 : 0.19) * p.sy));
+
+        ctx.save();
+        ctx.globalAlpha = fade * (0.45 + 0.55 * pulse);
+        const fg = ctx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, r * 1.9);
+        if (f.gold || f.gathered) {
+          fg.addColorStop(0, '#fffef2');
+          fg.addColorStop(0.35, '#ffe794');
+          fg.addColorStop(1, 'rgba(255, 222, 118, 0)');
+        } else {
+          fg.addColorStop(0, '#ffffff');
+          fg.addColorStop(0.35, '#9edcff');
+          fg.addColorStop(1, 'rgba(124, 204, 255, 0)');
+        }
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(1.6, r * 0.26), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        f.sx = p.x;
+        f.sy = p.y;
+      }
+    }
+
+    // ---- 5. AMBIENT DRIFTING PETALS + BRUSH BURSTS & SPARKLES ----
+    for (let i = gParticles.length - 1; i >= 0; i--) {
+      const pt = gParticles[i];
+      if (pt.kind === 'ambient') {
+        if (!reduced) {
+          pt.x += (pt.vx + Math.sin(gardenClock + i) * 8) * dt;
+          pt.y += pt.vy * dt;
+          pt.rot += pt.vrot * dt;
+          if (pt.x > W + 24) pt.x = -20;
+          if (pt.y > H + 24) { pt.y = -18; pt.x = Math.random() * W; }
+        }
+        ctx.save();
+        ctx.globalAlpha = 0.62;
+        ctx.translate(pt.x % (W + 30), pt.y % (H + 30));
+        ctx.rotate(pt.rot);
+        ctx.fillStyle = pt.col;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, pt.size, pt.size * 0.56, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else {
+        pt.life += dt;
+        if (pt.life >= pt.maxLife) {
+          gParticles.splice(i, 1);
+          continue;
+        }
+        const u = pt.life / pt.maxLife;
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.vx *= 0.985;
+        pt.vy += (pt.kind === 'spark' ? 18 : 34) * dt;
+        pt.rot += pt.vrot * dt;
+
+        ctx.save();
+        ctx.globalAlpha = Math.sin(Math.min(1, u) * Math.PI);
+        ctx.translate(pt.x, pt.y);
+        if (pt.kind === 'spark') {
+          ctx.fillStyle = pt.col;
+          const s = pt.size * (1.2 - u * 0.5);
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 2.1);
+          ctx.quadraticCurveTo(0, 0, s * 2.1, 0);
+          ctx.quadraticCurveTo(0, 0, 0, s * 2.1);
+          ctx.quadraticCurveTo(0, 0, -s * 2.1, 0);
+          ctx.quadraticCurveTo(0, 0, 0, -s * 2.1);
+          ctx.fill();
+        } else {
+          ctx.rotate(pt.rot);
+          ctx.fillStyle = pt.col;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, pt.size, pt.size * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    // Subtle soft atmospheric vignette framing the scene
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.34, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(4, 12, 28, ' + (0.42 - progress * 0.16).toFixed(3) + ')');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.restore();
+  }
+
+  function updateGardenHud() {
+    const pct = Math.round(gClamp((gCamZ / GARDEN_MAX_Z) * 100, 0, 100));
+    if (gardenTrailFill) gardenTrailFill.style.width = 'calc(' + pct + '% - ' + Math.round((pct / 100) * 20) + 'px)';
+    if (gardenTrailPct) gardenTrailPct.textContent = pct + '%';
+
+    if (gardenTitleBanner) {
+      gardenTitleBanner.classList.toggle('is-faded', gCamZ > 7.5);
+    }
+    if (gardenHint) {
+      gardenHint.classList.toggle('is-soft', gCamZ > 5);
+    }
+
+    // Sync waypoint dots
+    gardenWpBtns.forEach((btn, idx) => {
+      const isLantern = idx >= 1 && idx <= 3;
+      const lantern = isLantern ? gLanterns[idx - 1] : null;
+      const visited = lantern ? Boolean(lantern.visited) : false;
+      const wpZ = GARDEN_WP_Z[idx] || 0;
+      const isActive = Math.abs(gCamZ - wpZ) < (idx === 4 ? 8 : 7.5);
+      btn.classList.toggle('is-visited', visited);
+      btn.classList.toggle('is-active', !visited && isActive);
+    });
+
+    // Context action prompt (nearest lantern OR Cinnamoroll arch at clearing)
+    let nextTarget = null;
+    if (!gActiveModal) {
+      if (gCamZ >= 83) {
+        nextTarget = { type: 'arch', label: 'Sit with Cinnamoroll' };
+      } else {
+        let bestDist = 999;
+        for (let i = 0; i < gLanterns.length; i++) {
+          const dz = gLanterns[i].z - gCamZ;
+          if (dz >= 1.0 && dz <= 8.8 && dz < bestDist) {
+            bestDist = dz;
+            nextTarget = {
+              type: 'lantern',
+              idx: i,
+              label: (gLanterns[i].visited ? 'Re-read ' : 'Read ') + gLanterns[i].kicker
+            };
+          }
+        }
+      }
+    }
+    gPromptTarget = nextTarget;
+    if (gardenActionPrompt && gardenActionPromptText) {
+      if (nextTarget) {
+        gardenActionPromptText.textContent = nextTarget.label;
+        gardenActionPrompt.classList.add('is-visible');
+      } else {
+        gardenActionPrompt.classList.remove('is-visible');
+      }
+    }
+  }
+
+  function stepGardenLoop(ts) {
+    if (gardenPage.hidden) {
+      gardenRafId = null;
+      return;
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dt = gardenLastTs ? Math.min(0.05, (ts - gardenLastTs) / 1000) : 0.016;
+    gardenLastTs = ts;
+    gardenClock += dt;
+
+    // Input-driven velocity & smooth target glide
+    const modalOpen = Boolean(gActiveModal);
+    const moveFwd = !modalOpen && (gHoldForward || gKeys.up);
+    const moveBack = !modalOpen && (gHoldBackward || gKeys.down);
+    const walkSpeed = 10.5;
+    if (moveFwd) gTargetZ = gClamp(gTargetZ + walkSpeed * dt, 0, GARDEN_MAX_Z);
+    if (moveBack) gTargetZ = gClamp(gTargetZ - walkSpeed * dt, 0, GARDEN_MAX_Z);
+
+    if (!modalOpen && gKeys.left) gTargetYaw = gClamp(gTargetYaw - 1.35 * dt, -1, 1);
+    if (!modalOpen && gKeys.right) gTargetYaw = gClamp(gTargetYaw + 1.35 * dt, -1, 1);
+    if (!gPointerDown && !gKeys.left && !gKeys.right) {
+      gTargetYaw *= Math.pow(0.24, dt);
+    }
+
+    const prevZ = gCamZ;
+    if (reduced) {
+      gCamZ = gTargetZ;
+      gLookYaw = gTargetYaw;
+    } else {
+      gCamZ += (gTargetZ - gCamZ) * Math.min(1, dt * 6.8);
+      gLookYaw += (gTargetYaw - gLookYaw) * Math.min(1, dt * 6.5);
+    }
+    gVelZ = dt > 0 ? (gCamZ - prevZ) / dt : 0;
+    gWalkPhase += Math.abs(gCamZ - prevZ) * 1.95;
+
+    renderGardenFrame(dt);
+    updateGardenHud();
+
+    if (!reduced) {
+      gardenRafId = requestAnimationFrame(stepGardenLoop);
+    } else {
+      gardenRafId = null;
+    }
+  }
+
+  function kickGardenRender() {
+    if (gardenPage.hidden) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      gCamZ = gTargetZ;
+      gLookYaw = gTargetYaw;
+      renderGardenFrame(0.016);
+      updateGardenHud();
+      return;
+    }
+    if (gardenRafId === null) {
+      gardenLastTs = 0;
+      gardenRafId = requestAnimationFrame(stepGardenLoop);
+    }
+  }
+
+  function stopGardenLoop() {
+    if (gardenRafId !== null) {
+      cancelAnimationFrame(gardenRafId);
+      gardenRafId = null;
+    }
+    gHoldForward = false;
+    gHoldBackward = false;
+    gKeys = { up: false, down: false, left: false, right: false };
+    gPointerDown = false;
+    if (gardenWalkBtn) gardenWalkBtn.classList.remove('is-held');
+    if (gardenStepBackBtn) gardenStepBackBtn.classList.remove('is-held');
+  }
+
+  function hideGardenSilently() {
+    stopGardenLoop();
+    closeGardenNoteModal({ restoreFocus: false });
+    if (gardenPage) {
+      gardenPage.hidden = true;
+      gardenPage.inert = true;
+    }
+  }
+
+  function openGardenNoteModal(target) {
+    if (!target || !gardenNoteModal) return;
+    gHoldForward = false;
+    gHoldBackward = false;
+    if (gardenWalkBtn) gardenWalkBtn.classList.remove('is-held');
+    if (gardenStepBackBtn) gardenStepBackBtn.classList.remove('is-held');
+
+    const data = GARDEN_DATA || DEFAULT_GARDEN_DATA;
+    gActiveModal = target;
+    if (target.type === 'lantern') {
+      const l = gLanterns[target.idx];
+      if (!l) return;
+      l.visited = true;
+      gardenNoteKicker.textContent = l.kicker || ('Lantern ' + (target.idx + 1));
+      gardenNoteTitle.textContent = l.title || '';
+      gardenNoteBody.textContent = l.body || '';
+      gardenNoteSig.hidden = true;
+      gardenNoteContinue.textContent = 'Keep walking ›';
+      gardenNoteReplay.hidden = true;
+      gardenNoteHeart.hidden = true;
+    } else {
+      const arch = data.arch || DEFAULT_GARDEN_DATA.arch;
+      gardenNoteKicker.textContent = arch.kicker || '✦ Moonlit Clearing ✦';
+      gardenNoteTitle.textContent = arch.title || '';
+      gardenNoteBody.textContent = arch.body || '';
+      if (arch.signature) {
+        gardenNoteSig.textContent = arch.signature;
+        gardenNoteSig.hidden = false;
+      } else {
+        gardenNoteSig.hidden = true;
+      }
+      gardenNoteContinue.textContent = 'Keep wandering';
+      gardenNoteReplay.hidden = false;
+      gardenNoteHeart.hidden = false;
+    }
+    gardenNoteModal.hidden = false;
+    gardenNoteModal.inert = false;
+    updateGardenHud();
+    if (typeof gardenNoteContinue.focus === 'function') {
+      gardenNoteContinue.focus({ preventScroll: true });
+    }
+  }
+
+  function closeGardenNoteModal(options) {
+    const opts = options || {};
+    gActiveModal = null;
+    if (gardenNoteModal) {
+      gardenNoteModal.hidden = true;
+      gardenNoteModal.inert = true;
+    }
+    updateGardenHud();
+    if (opts.restoreFocus !== false && gardenWalkBtn && !gardenPage.hidden) {
+      gardenWalkBtn.focus({ preventScroll: true });
+    }
+  }
+
+  function openGarden(options) {
+    const opts = options || {};
+    initGardenWorld();
+    syncGardenUI();
+    clearRetroEffects();
+    clearBlueBloom();
+    clearFinaleScene();
+    activeMemorySlot = null;
+
+    if (opts.updateHistory !== false) {
+      pushRouteHash('#garden');
+    }
+
+    hideCornerVines();
+    stage.hidden = true;
+    stage.inert = true;
+    controlsEl.hidden = true;
+    controlsEl.inert = true;
+    memoryPage.hidden = true;
+    memoryPage.inert = true;
+    finalePage.hidden = true;
+    finalePage.inert = true;
+    finalePage.classList.remove('is-entering', 'is-playing', 'settled');
+    retroPage.hidden = true;
+    retroPage.inert = true;
+
+    if (opts.reset !== false) {
+      resetGardenProgress();
+    } else {
+      closeGardenNoteModal({ restoreFocus: false });
+    }
+
+    gardenPage.hidden = false;
+    gardenPage.inert = false;
+    if (window.innerWidth <= 600 && nowPlaying && nowPlaying.classList.contains('visible')) {
+      nowPlaying.classList.add('collapsed');
+      npCollapsed = true;
+    }
+    if (gardenHint) {
+      gardenHint.textContent = window.innerWidth <= 600
+        ? 'Hold to walk · Drag to look · Brush blooms · Tap fireflies'
+        : 'WASD / Arrows / Scroll to walk · Brush blooms · Tap fireflies & lanterns';
+    }
+    syncGardenMusicBarOffset();
+    resizeGardenCanvas();
+    kickGardenRender();
+    if (gardenPage && typeof gardenPage.focus === 'function') {
+      gardenPage.setAttribute('tabindex', '-1');
+      gardenPage.focus({ preventScroll: true });
+    }
+  }
+
+  function closeGarden(target, options) {
+    const opts = options || {};
+    hideGardenSilently();
+    if (target === 'finale') {
+      openFinale({ updateHistory: opts.updateHistory !== false });
+      return;
+    }
+    if (opts.updateHistory !== false) {
+      pushRouteHash('');
+    }
+    const targetDeckSlot = lastOpenedSlot || 1;
+    setDeckTopSlot(targetDeckSlot);
+    stage.hidden = false;
+    stage.inert = false;
+    controlsEl.hidden = false;
+    controlsEl.inert = false;
+    showSettledHeart();
+    syncDeckOrderUI();
+    const returnCard = galleryTiles.find(t => Number(t.dataset.slot) === targetDeckSlot);
+    if (returnCard && typeof returnCard.focus === 'function') {
+      returnCard.focus({ preventScroll: true });
+    }
+  }
+
+  // Interactive pointer brushing, tapping fireflies/lanterns/Cinnamoroll, and dragging look
+  function brushGardenAt(sx, sy, dx) {
+    const now = performance.now();
+    let hoverInteractive = false;
+
+    for (let i = 0; i < gLanterns.length; i++) {
+      const l = gLanterns[i];
+      if (l.sr > 0 && Math.hypot(sx - l.sx, sy - l.sy) <= l.sr) {
+        hoverInteractive = true;
+        break;
+      }
+    }
+    if (!hoverInteractive && gArchHitbox.r > 0 && Math.hypot(sx - gArchHitbox.x, sy - gArchHitbox.y) <= gArchHitbox.r) {
+      hoverInteractive = true;
+    }
+    if (!hoverInteractive) {
+      for (let i = 0; i < gFireflies.length; i++) {
+        const f = gFireflies[i];
+        if (!f.gathered && Math.hypot(sx - f.sx, sy - f.sy) <= 34) {
+          hoverInteractive = true;
+          break;
+        }
+      }
+    }
+    if (gardenCanvas) gardenCanvas.classList.toggle('is-interactive', hoverInteractive);
+
+    // Brush nearby baby's breath & forget-me-not clumps
+    let brushedAny = false;
+    for (let i = 0; i < gBushes.length; i++) {
+      const b = gBushes[i];
+      if (b.hitR <= 8) continue;
+      const dist = Math.hypot(sx - b.hitX, sy - b.hitY);
+      if (dist < b.hitR + 28) {
+        const push = gClamp((dx || (sx < b.hitX ? 6 : -6)) * 0.032, -0.45, 0.45);
+        b.brushVel += push;
+        b.shimmer = 1;
+        brushedAny = true;
+      }
+    }
+    if (brushedAny && now - gLastBrushPetalMs > 95) {
+      gLastBrushPetalMs = now;
+      spawnGardenBurst(sx, sy, 2, 'petal');
+    }
+  }
+
+  function handleGardenTap(sx, sy) {
+    if (gActiveModal) return;
+
+    // 1. Check 3 glowing lanterns first
+    for (let i = 0; i < gLanterns.length; i++) {
+      const l = gLanterns[i];
+      if (l.sr > 0 && Math.hypot(sx - l.sx, sy - l.sy) <= l.sr + 10) {
+        spawnGardenBurst(l.sx, l.sy, 10, 'spark');
+        openGardenNoteModal({ type: 'lantern', idx: i });
+        return;
+      }
+    }
+
+    // 2. Check Cinnamoroll & moonlit arch
+    if (gArchHitbox.r > 0 && Math.hypot(sx - gArchHitbox.x, sy - gArchHitbox.y) <= gArchHitbox.r + 12) {
+      spawnGardenBurst(gArchHitbox.x, gArchHitbox.y, 14, 'spark');
+      openGardenNoteModal({ type: 'arch' });
+      return;
+    }
+
+    // 3. Check tappable fireflies (forgiving 46px mobile radius)
+    let bestFf = null;
+    let bestD = 46;
+    for (let i = 0; i < gFireflies.length; i++) {
+      const f = gFireflies[i];
+      if (f.gathered) continue;
+      const d = Math.hypot(sx - f.sx, sy - f.sy);
+      if (d < bestD) {
+        bestD = d;
+        bestFf = f;
+      }
+    }
+    if (bestFf) {
+      bestFf.gathered = true;
+      bestFf.orbitIdx = gGatheredCount;
+      gGatheredCount++;
+      spawnGardenBurst(bestFf.sx, bestFf.sy, 12, 'spark');
+      if (gardenFireflyBadge && gardenFireflyCountEl) {
+        gardenFireflyBadge.hidden = false;
+        gardenFireflyCountEl.textContent = String(gGatheredCount);
+        gardenFireflyBadge.classList.remove('is-bump');
+        void gardenFireflyBadge.offsetWidth;
+        gardenFireflyBadge.classList.add('is-bump');
+        if (gBadgeBumpTimer) clearTimeout(gBadgeBumpTimer);
+        gBadgeBumpTimer = setTimeout(() => {
+          gardenFireflyBadge.classList.remove('is-bump');
+        }, 320);
+      }
+      kickGardenRender();
+      return;
+    }
+
+    // 4. Otherwise joyous petal burst & flower sway right where tapped
+    brushGardenAt(sx, sy, 14);
+    spawnGardenBurst(sx, sy, 6, 'petal');
+    kickGardenRender();
+  }
+
+  // Wire up Blue Garden events
+  if (finaleGardenBtn) {
+    finaleGardenBtn.addEventListener('click', () => openGarden({ updateHistory: true, reset: true }));
+  }
+  if (gardenBackHeart) {
+    gardenBackHeart.addEventListener('click', () => closeGarden('heart', { updateHistory: true }));
+  }
+  if (gardenBackFinale) {
+    gardenBackFinale.addEventListener('click', () => closeGarden('finale', { updateHistory: true }));
+  }
+  if (gardenReplayWalk) {
+    gardenReplayWalk.addEventListener('click', () => {
+      resetGardenProgress();
+      kickGardenRender();
+    });
+  }
+  if (gardenActionPrompt) {
+    gardenActionPrompt.addEventListener('click', () => {
+      if (gPromptTarget) openGardenNoteModal(gPromptTarget);
+    });
+  }
+  if (gardenNoteContinue) {
+    gardenNoteContinue.addEventListener('click', () => closeGardenNoteModal({ restoreFocus: true }));
+  }
+  if (gardenNoteReplay) {
+    gardenNoteReplay.addEventListener('click', () => {
+      resetGardenProgress();
+      kickGardenRender();
+    });
+  }
+  if (gardenNoteHeart) {
+    gardenNoteHeart.addEventListener('click', () => closeGarden('heart', { updateHistory: true }));
+  }
+  if (gardenNoteModal) {
+    gardenNoteModal.addEventListener('click', (e) => {
+      if (e.target === gardenNoteModal) closeGardenNoteModal({ restoreFocus: true });
+    });
+  }
+
+  gardenWpBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      closeGardenNoteModal({ restoreFocus: false });
+      gTargetZ = GARDEN_WP_Z[idx] || 0;
+      kickGardenRender();
+    });
+  });
+
+  function wireGardenHoldBtn(btn, dir) {
+    if (!btn) return;
+    let holdStart = 0;
+    const start = (e) => {
+      if (e.type === 'pointerdown') e.preventDefault();
+      holdStart = performance.now();
+      if (dir > 0) gHoldForward = true;
+      else gHoldBackward = true;
+      btn.classList.add('is-held');
+      kickGardenRender();
+    };
+    const stop = () => {
+      const elapsed = performance.now() - holdStart;
+      if (dir > 0) gHoldForward = false;
+      else gHoldBackward = false;
+      btn.classList.remove('is-held');
+      // Quick tap glides smoothly forward/back by 5.5 units
+      if (elapsed > 0 && elapsed < 210) {
+        gTargetZ = gClamp(gTargetZ + dir * 5.5, 0, GARDEN_MAX_Z);
+        kickGardenRender();
+      }
+      holdStart = 0;
+    };
+    btn.addEventListener('pointerdown', start);
+    btn.addEventListener('pointerup', stop);
+    btn.addEventListener('pointercancel', stop);
+    btn.addEventListener('pointerleave', () => {
+      if (dir > 0) gHoldForward = false;
+      else gHoldBackward = false;
+      btn.classList.remove('is-held');
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        gTargetZ = gClamp(gTargetZ + dir * 6, 0, GARDEN_MAX_Z);
+        kickGardenRender();
+      }
+    });
+  }
+  wireGardenHoldBtn(gardenWalkBtn, 1);
+  wireGardenHoldBtn(gardenStepBackBtn, -1);
+
+  if (gardenCanvas) {
+    gardenCanvas.addEventListener('pointerdown', (e) => {
+      if (gardenPage.hidden || gActiveModal) return;
+      gPointerDown = true;
+      gPointerMoved = false;
+      gPointerId = e.pointerId;
+      gPointerStartX = e.clientX;
+      gPointerStartY = e.clientY;
+      gPointerLastX = e.clientX;
+      gPointerLastY = e.clientY;
+      gardenCanvas.classList.add('is-dragging');
+      try { gardenCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    gardenCanvas.addEventListener('pointermove', (e) => {
+      if (gardenPage.hidden || gActiveModal) return;
+      const dx = e.clientX - gPointerLastX;
+      const dy = e.clientY - gPointerLastY;
+      gPointerLastX = e.clientX;
+      gPointerLastY = e.clientY;
+
+      if (gPointerDown && e.pointerId === gPointerId) {
+        if (Math.hypot(e.clientX - gPointerStartX, e.clientY - gPointerStartY) > 9) {
+          gPointerMoved = true;
+        }
+        gTargetYaw = gClamp(gTargetYaw - dx / Math.max(240, gardenW * 0.45), -1, 1);
+        // Gentle vertical drag forward/back on touch/mouse
+        if (Math.abs(dy) > 1.5) {
+          gTargetZ = gClamp(gTargetZ - dy * 0.042, 0, GARDEN_MAX_Z);
+        }
+        brushGardenAt(e.clientX, e.clientY, dx);
+        kickGardenRender();
+      } else if (e.pointerType === 'mouse') {
+        const normX = (e.clientX / Math.max(1, gardenW)) * 2 - 1;
+        gTargetYaw = gClamp(normX * 0.42, -0.5, 0.5);
+        brushGardenAt(e.clientX, e.clientY, dx);
+      }
+    });
+
+    const endCanvasPointer = (e) => {
+      if (!gPointerDown || (gPointerId !== null && e.pointerId !== gPointerId)) return;
+      const wasTap = !gPointerMoved;
+      gPointerDown = false;
+      gPointerId = null;
+      gardenCanvas.classList.remove('is-dragging');
+      if (wasTap) {
+        handleGardenTap(e.clientX, e.clientY);
+      }
+    };
+    gardenCanvas.addEventListener('pointerup', endCanvasPointer);
+    gardenCanvas.addEventListener('pointercancel', endCanvasPointer);
+
+    gardenCanvas.addEventListener('wheel', (e) => {
+      if (gardenPage.hidden || gActiveModal) return;
+      e.preventDefault();
+      gTargetZ = gClamp(gTargetZ + e.deltaY * 0.022, 0, GARDEN_MAX_Z);
+      kickGardenRender();
+    }, { passive: false });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (gardenPage.hidden || !overlay.classList.contains('hidden')) return;
+    const k = e.key;
+    if (k === 'w' || k === 'W' || k === 'ArrowUp') {
+      if (!gActiveModal) { e.preventDefault(); gKeys.up = true; kickGardenRender(); }
+    } else if (k === 's' || k === 'S' || k === 'ArrowDown') {
+      if (!gActiveModal) { e.preventDefault(); gKeys.down = true; kickGardenRender(); }
+    } else if (k === 'a' || k === 'A' || k === 'ArrowLeft') {
+      if (!gActiveModal) { e.preventDefault(); gKeys.left = true; kickGardenRender(); }
+    } else if (k === 'd' || k === 'D' || k === 'ArrowRight') {
+      if (!gActiveModal) { e.preventDefault(); gKeys.right = true; kickGardenRender(); }
+    } else if ((k === 'e' || k === 'E') && !gActiveModal && gPromptTarget) {
+      e.preventDefault();
+      openGardenNoteModal(gPromptTarget);
+    }
+  });
+  document.addEventListener('keyup', (e) => {
+    const k = e.key;
+    if (k === 'w' || k === 'W' || k === 'ArrowUp') gKeys.up = false;
+    else if (k === 's' || k === 'S' || k === 'ArrowDown') gKeys.down = false;
+    else if (k === 'a' || k === 'A' || k === 'ArrowLeft') gKeys.left = false;
+    else if (k === 'd' || k === 'D' || k === 'ArrowRight') gKeys.right = false;
+  });
+
+  window.addEventListener('resize', () => {
+    if (!gardenPage.hidden) {
+      resizeGardenCanvas();
+      kickGardenRender();
+    }
+  });
 
   memoryStepDots.forEach(dot => {
     dot.addEventListener('click', function () {
@@ -6598,7 +9324,14 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !overlay.classList.contains('hidden')) return;
-    if (!retroPage.hidden) {
+    if (!gardenPage.hidden) {
+      e.preventDefault();
+      if (gActiveModal) {
+        closeGardenNoteModal({ restoreFocus: true });
+      } else {
+        closeGarden('finale', { updateHistory: true });
+      }
+    } else if (!retroPage.hidden) {
       e.preventDefault();
       closeRetro('finale', { updateHistory: true });
     } else if (!finalePage.hidden) {
@@ -6612,6 +9345,10 @@
 
   function handleRouteChange() {
     if (!overlay.classList.contains('hidden')) return;
+    if (isGardenHash(window.location.hash)) {
+      if (gardenPage.hidden) openGarden({ updateHistory: false, reset: false });
+      return;
+    }
     if (isRetroHash(window.location.hash)) {
       if (retroPage.hidden && RETRO_DATA) openRetro({ updateHistory: false });
       return;
@@ -6622,9 +9359,11 @@
     }
     const slot = parseMemorySlotFromHash(window.location.hash);
     if (slot !== null) {
-      if (slot !== activeMemorySlot || !finalePage.hidden || !retroPage.hidden) {
+      if (slot !== activeMemorySlot || !finalePage.hidden || !retroPage.hidden || !gardenPage.hidden) {
         openMemory(slot, { updateHistory: false });
       }
+    } else if (!gardenPage.hidden) {
+      closeGarden('heart', { updateHistory: false });
     } else if (!retroPage.hidden) {
       closeRetro('heart', { updateHistory: false });
     } else if (!finalePage.hidden) {
@@ -6650,6 +9389,10 @@
   function enterExperience() {
     if (experienceEntered) return;
     experienceEntered = true;
+    if (isGardenHash(window.location.hash)) {
+      openGarden({ updateHistory: false, reset: true });
+      return;
+    }
     if (isRetroHash(window.location.hash) && RETRO_DATA) {
       openRetro({ updateHistory: false });
       return;
@@ -6825,6 +9568,10 @@
       }
       RETRO_DATA = retroClone;
       syncRetroUI();
+    }
+    if (manifest.garden && typeof manifest.garden === 'object') {
+      GARDEN_DATA = Object.assign({}, DEFAULT_GARDEN_DATA, manifest.garden);
+      syncGardenUI();
     }
     syncGalleryTiles();
   }
@@ -7136,6 +9883,7 @@
       musicToggle.setAttribute('aria-pressed', 'false');
       musicLabel.textContent = 'Music muted';
     }
+    if (typeof syncGardenMusicBarOffset === 'function') syncGardenMusicBarOffset();
   }
 
   function showBlockedWarning(message) {
