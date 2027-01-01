@@ -7,6 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; style-src 'unsafe-inline'; img-src 'self' blob: data: https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <title>Baby's Breath — Bloom to Heart</title>
+<link rel="icon" href="data:,">
 <style>
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -1702,6 +1703,19 @@
     .finale-controls { top: 12px; left: 12px; right: 12px; }
     .finale-pill { padding: 7px 12px; font-size: 11px; }
     .finale-svg { width: 132vw; max-width: 540px; height: 100%; }
+    .finale-glitch-wrap { bottom: 86px; }
+    .finale-glitch-btn { padding: 8px 15px; font-size: 12px; }
+    .retro-page { padding: 54px 10px 92px; }
+    .retro-topbar { top: 10px; left: 10px; right: 10px; }
+    .retro-window-shell { padding: 28px 6px 18px; }
+    .retro-window { width: 100%; }
+    .retro-body { padding: 14px 12px 16px; }
+    .retro-polaroid-strip { gap: 8px; }
+    .retro-polaroid { width: 92px; padding: 4px 4px 16px; }
+    .retro-polaroid-img { height: 76px; }
+    .retro-spotlight-frame { height: clamp(150px, 26vh, 215px); }
+    .retro-facts-card { max-height: 220px; }
+    .retro-letter-scroll { max-height: 215px; }
     .now-playing {
       left: 12px;
       right: 12px;
@@ -1790,6 +1804,1000 @@
     .memory-nav-btn:active,
     .memory-step-btn:active,
     .finale-pill:active { transform: none; }
+    .finale-glitch-wrap,
+    .finale-glitch-btn,
+    .finale-glitch-btn::before,
+    .finale-glitch-btn::after,
+    .finale-glitch-cursor,
+    .glitch-curtain,
+    .glitch-curtain.active,
+    .retro-cloud,
+    .retro-progress-fill,
+    .retro-flash-img.is-flashing,
+    .retro-bird,
+    .retro-heart-pulse,
+    .retro-floral-petal,
+    .retro-floral-spark { animation: none !important; transition: none !important; }
+    .finale-page.is-playing .finale-glitch-wrap { opacity: 1; transform: none; pointer-events: auto; }
+    .retro-progress-fill { width: 100%; }
+  }
+
+  /* =================================================================
+     GLITCH PORTAL PROMPT ("wanna see it again?") + CRT TRANSITION
+     ================================================================= */
+  .finale-glitch-wrap {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(10px);
+    z-index: 12;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .finale-page.is-playing .finale-glitch-wrap {
+    animation: glitchPromptIn .85s cubic-bezier(.2,.85,.3,1) 6.2s both;
+  }
+  .finale-page.settled .finale-glitch-wrap {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+  @keyframes glitchPromptIn {
+    0%   { opacity: 0; transform: translateX(-50%) translateY(12px) skewX(-6deg); pointer-events: none; }
+    35%  { opacity: .85; transform: translateX(-50%) translateY(-2px) skewX(5deg); }
+    55%  { opacity: .45; transform: translateX(-50%) translateY(1px) skewX(-3deg); }
+    100% { opacity: 1; transform: translateX(-50%) translateY(0) skewX(0deg); pointer-events: auto; }
+  }
+  .finale-glitch-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    padding: 10px 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(173, 224, 255, .62);
+    background: linear-gradient(180deg, rgba(11, 29, 54, .78), rgba(16, 46, 82, .86));
+    color: #ecf7ff;
+    font-family: "Lucida Console", Consolas, "Courier New", monospace;
+    font-size: 13.5px;
+    letter-spacing: .06em;
+    cursor: pointer;
+    box-shadow:
+      0 10px 28px rgba(10, 34, 68, .36),
+      0 0 18px rgba(110, 197, 255, .28),
+      inset 0 1px 0 rgba(255, 255, 255, .28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: transform .16s ease, box-shadow .22s ease, border-color .22s ease;
+    animation: glitchJitter 4.2s infinite;
+  }
+  .finale-glitch-btn::before,
+  .finale-glitch-btn::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: inherit;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .finale-glitch-btn::before {
+    color: #72f5ff;
+    text-shadow: -2px 0 #72f5ff;
+    animation: glitchSliceCyan 4.2s infinite;
+  }
+  .finale-glitch-btn::after {
+    color: #ff7fb0;
+    text-shadow: 2px 0 #ff7fb0;
+    animation: glitchSliceRose 4.2s infinite;
+  }
+  .finale-glitch-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, .9);
+    box-shadow: 0 14px 34px rgba(10, 34, 68, .44), 0 0 26px rgba(126, 212, 255, .52);
+  }
+  .finale-glitch-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+  .finale-glitch-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 13px;
+    background: #8fd4ff;
+    box-shadow: 0 0 8px #8fd4ff;
+    animation: cursorBlink 1.05s steps(2, end) infinite;
+  }
+  @keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes glitchJitter {
+    0%, 84%, 100% { transform: translate(0, 0) skewX(0deg); }
+    86% { transform: translate(-2px, 1px) skewX(-3deg); }
+    88% { transform: translate(2px, -1px) skewX(3deg); }
+    90% { transform: translate(-1px, 0) skewX(-1deg); }
+    92% { transform: translate(0, 0); }
+  }
+  @keyframes glitchSliceCyan {
+    0%, 83%, 93%, 100% { opacity: 0; transform: translate(0, 0); clip-path: inset(0 0 100% 0); }
+    85% { opacity: .82; transform: translate(-3px, -1px); clip-path: inset(12% 0 54% 0); }
+    88% { opacity: .75; transform: translate(2px, 1px); clip-path: inset(58% 0 12% 0); }
+    91% { opacity: .6; transform: translate(-2px, 0); clip-path: inset(30% 0 40% 0); }
+  }
+  @keyframes glitchSliceRose {
+    0%, 83%, 93%, 100% { opacity: 0; transform: translate(0, 0); clip-path: inset(100% 0 0 0); }
+    86% { opacity: .78; transform: translate(3px, 1px); clip-path: inset(48% 0 18% 0); }
+    89% { opacity: .72; transform: translate(-2px, -1px); clip-path: inset(14% 0 56% 0); }
+    92% { opacity: .55; transform: translate(2px, 0); clip-path: inset(66% 0 8% 0); }
+  }
+
+  /* Full-screen CRT glitch dissolve curtain */
+  .glitch-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(12, 24, 42, .22) 0px,
+        rgba(12, 24, 42, .22) 2px,
+        rgba(255, 255, 255, .04) 2px,
+        rgba(255, 255, 255, .04) 4px
+      ),
+      radial-gradient(circle at 50% 50%, rgba(135, 206, 235, .52), rgba(10, 26, 52, .92));
+  }
+  .glitch-curtain::before,
+  .glitch-curtain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .glitch-curtain::before {
+    background: linear-gradient(90deg, rgba(114, 245, 255, .36), transparent 30%, rgba(255, 118, 168, .32) 70%, rgba(114, 245, 255, .3));
+  }
+  .glitch-curtain::after {
+    background: linear-gradient(180deg, transparent 22%, rgba(255,255,255,.55) 23%, transparent 25%, transparent 64%, rgba(125,224,255,.45) 65%, transparent 68%);
+  }
+  .glitch-curtain.active {
+    visibility: visible;
+    animation: crtGlitchSweep .78s steps(10, end) both;
+  }
+  .glitch-curtain.active::before {
+    animation: crtRgbFlash .78s steps(8, end) both;
+  }
+  .glitch-curtain.active::after {
+    animation: crtBarTear .78s linear both;
+  }
+  @keyframes crtGlitchSweep {
+    0%   { opacity: 0; }
+    18%  { opacity: .72; transform: translateX(-8px) skewX(-2deg); }
+    34%  { opacity: .94; transform: translateX(8px) skewX(3deg); }
+    48%  { opacity: 1;   transform: scaleY(1.03); filter: brightness(1.35); }
+    64%  { opacity: .92; transform: translateX(-5px) skewX(-1.5deg); }
+    82%  { opacity: .45; transform: translateX(3px); }
+    100% { opacity: 0;   transform: none; }
+  }
+  @keyframes crtRgbFlash {
+    0%, 100% { opacity: 0; }
+    25%, 55% { opacity: .9; transform: translateX(12px); }
+    40%, 70% { opacity: .75; transform: translateX(-12px); }
+  }
+  @keyframes crtBarTear {
+    0%   { opacity: 0; transform: translateY(-22%); }
+    45%  { opacity: 1; transform: translateY(10%); }
+    100% { opacity: 0; transform: translateY(38%); }
+  }
+
+  /* =================================================================
+     REMASTERED RETRO SECTION (PROGRESSIVE OLD -> NEW OVERLAP)
+     ================================================================= */
+  .retro-page {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 62px 18px 88px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    --retro-overlap: 0;
+    background: linear-gradient(180deg, #87ceeb 0%, #9fd8f2 55%, #b9e4f8 100%);
+    transition: background 1.1s ease;
+  }
+  .retro-page[data-overlap="1"] {
+    background: linear-gradient(180deg, #6ab9e6 0%, #8fd0f2 52%, #c4e8fb 100%);
+  }
+  .retro-page[data-overlap="2"] {
+    background: linear-gradient(180deg, #4393cf 0%, #73bae6 48%, #bce2f8 82%, #dff2fc 100%);
+  }
+  .retro-page[data-overlap="3"] {
+    background: linear-gradient(180deg, #2b6db3 0%, #569fd6 42%, #9ad0f0 74%, #d9effb 100%);
+  }
+  .retro-page[data-overlap="4"],
+  .retro-page[data-overlap="5"] {
+    background: linear-gradient(180deg, #1c4f8a 0%, #2f79b8 20%, #5aa5d8 44%, #93cbeb 68%, #c6e6f7 86%, #e8f5fc 100%);
+  }
+
+  /* Retro clouds -> softly blending into Blue Bloom sun & stars */
+  .retro-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .retro-bloom-sun {
+    position: absolute;
+    top: -14vw;
+    right: -10vw;
+    width: 52vw;
+    height: 52vw;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(255,251,230,.92) 0%, rgba(255,245,205,.48) 22%,
+      rgba(255,240,190,.14) 48%, rgba(255,240,190,0) 72%);
+    opacity: 0;
+    transition: opacity 1.1s ease;
+  }
+  .retro-page[data-overlap="2"] .retro-bloom-sun { opacity: .38; }
+  .retro-page[data-overlap="3"] .retro-bloom-sun { opacity: .7; }
+  .retro-page[data-overlap="4"] .retro-bloom-sun,
+  .retro-page[data-overlap="5"] .retro-bloom-sun { opacity: 1; }
+
+  .retro-cloud {
+    position: absolute;
+    left: -380px;
+    width: 310px;
+    height: 102px;
+    border-radius: 100px;
+    background: linear-gradient(180deg, #ffffff 10%, #f1f6fb 100%);
+    box-shadow: 0 8px 6px rgba(0, 0, 0, .08);
+    filter: blur(2px);
+    opacity: .72;
+    animation: retroCloudDrift var(--dur, 42s) linear var(--delay, -12s) infinite;
+    transition: filter 1s ease, opacity 1s ease;
+  }
+  .retro-cloud::before,
+  .retro-cloud::after {
+    content: "";
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+  }
+  .retro-cloud::after  { width: 92px; height: 92px; left: 42px; top: -44px; }
+  .retro-cloud::before { width: 154px; height: 154px; right: 44px; top: -74px; }
+  .retro-page[data-overlap="3"] .retro-cloud { filter: blur(6px); opacity: .52; }
+  .retro-page[data-overlap="4"] .retro-cloud,
+  .retro-page[data-overlap="5"] .retro-cloud { filter: blur(9px); opacity: .42; }
+  @keyframes retroCloudDrift {
+    from { transform: translateX(0) scale(var(--s, .45)); }
+    to   { transform: translateX(calc(100vw + 760px)) scale(var(--s, .45)); }
+  }
+  .rc1 { top: 8%;  --s: .46; --dur: 42s; --delay: -10s; }
+  .rc2 { top: 20%; --s: .34; --dur: 36s; --delay: -24s; }
+  .rc3 { top: 34%; --s: .52; --dur: 48s; --delay: -6s;  }
+  .rc4 { top: 56%; --s: .38; --dur: 40s; --delay: -19s; }
+  .rc5 { top: 76%; --s: .48; --dur: 52s; --delay: -32s; }
+  .rc6 { top: 86%; --s: .32; --dur: 34s; --delay: -14s; }
+
+  .retro-topbar {
+    position: fixed;
+    top: 16px;
+    left: 18px;
+    right: 18px;
+    z-index: 12;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .retro-topbar > * { pointer-events: auto; }
+  .retro-nav-pill {
+    padding: 7px 14px;
+    border-radius: 4px;
+    background: #c0c0c0;
+    color: #000000;
+    font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif;
+    font-size: 12px;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: 1px 1px 0 #000000;
+    cursor: pointer;
+    transition: border-radius .85s ease, background .85s ease, color .85s ease, border-color .85s ease, box-shadow .85s ease;
+  }
+  .retro-nav-pill:active {
+    border-top-color: #404040;
+    border-left-color: #404040;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+  }
+  .retro-page[data-overlap="3"] .retro-nav-pill {
+    border-radius: 14px;
+    background: rgba(235, 246, 255, .86);
+    color: #164473;
+    border: 1px solid rgba(255, 255, 255, .88);
+    box-shadow: 0 6px 18px rgba(18, 58, 108, .20);
+  }
+  .retro-page[data-overlap="4"] .retro-nav-pill,
+  .retro-page[data-overlap="5"] .retro-nav-pill {
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(230,245,255,.86));
+    color: #123e6b;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, .94);
+    box-shadow: 0 8px 22px rgba(20, 62, 114, .22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Window shell + floral overlay SVGs */
+  .retro-window-shell {
+    position: relative;
+    z-index: 3;
+    width: min(94vw, 520px);
+    margin: auto 0;
+    padding: 36px 18px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .retro-floral-svg {
+    position: absolute;
+    inset: -26px -56px;
+    width: calc(100% + 112px);
+    height: calc(100% + 52px);
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+  .retro-crown-svg {
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    top: -12px;
+    width: calc(100% + 48px);
+    height: 86px;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 4;
+  }
+  .retro-floral-layer {
+    opacity: 0;
+    transform: scale(.94);
+    transform-origin: center;
+    transition: opacity 1s ease, transform 1s cubic-bezier(.2, .85, .3, 1);
+  }
+  .retro-page[data-overlap="1"] .retro-floral-layer.lvl-1,
+  .retro-page[data-overlap="2"] .retro-floral-layer.lvl-1,
+  .retro-page[data-overlap="3"] .retro-floral-layer.lvl-1,
+  .retro-page[data-overlap="4"] .retro-floral-layer.lvl-1,
+  .retro-page[data-overlap="5"] .retro-floral-layer.lvl-1 {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .retro-page[data-overlap="2"] .retro-floral-layer.lvl-2,
+  .retro-page[data-overlap="3"] .retro-floral-layer.lvl-2,
+  .retro-page[data-overlap="4"] .retro-floral-layer.lvl-2,
+  .retro-page[data-overlap="5"] .retro-floral-layer.lvl-2 {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .retro-page[data-overlap="3"] .retro-floral-layer.lvl-3,
+  .retro-page[data-overlap="4"] .retro-floral-layer.lvl-3,
+  .retro-page[data-overlap="5"] .retro-floral-layer.lvl-3 {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .retro-page[data-overlap="4"] .retro-floral-layer.lvl-4,
+  .retro-page[data-overlap="5"] .retro-floral-layer.lvl-4 {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .retro-floral-spark {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: finaleStarTwinkle 3.4s ease-in-out infinite;
+  }
+  .retro-floral-petal {
+    animation: retroPetalSway 6.5s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+  @keyframes retroPetalSway {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50%      { transform: translate(5px, -8px) rotate(16deg); }
+  }
+
+  /* Main remastered Win95 -> Blue Bloom overlapping window */
+  .retro-window {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    background: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: 2px 2px 0 #000000, 0 14px 36px rgba(10, 35, 70, .18);
+    padding: 3px;
+    color: #000000;
+    font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif;
+    transition:
+      background .95s ease,
+      border-radius .95s ease,
+      border-color .95s ease,
+      box-shadow .95s ease,
+      padding .95s ease;
+  }
+  .retro-page[data-overlap="1"] .retro-window {
+    background: #c4ccd6;
+    box-shadow: 2px 2px 0 #0e2138, 0 16px 38px rgba(15, 50, 96, .22);
+  }
+  .retro-page[data-overlap="2"] .retro-window {
+    background: linear-gradient(180deg, rgba(212, 226, 240, .94), rgba(196, 215, 234, .95));
+    border-radius: 6px;
+    border-top-color: rgba(255, 255, 255, .95);
+    border-left-color: rgba(255, 255, 255, .92);
+    border-right-color: rgba(66, 108, 152, .65);
+    border-bottom-color: rgba(54, 94, 138, .72);
+    box-shadow: 1px 1px 0 rgba(20, 56, 100, .45), 0 20px 48px rgba(18, 62, 118, .26);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .retro-page[data-overlap="3"] .retro-window {
+    background: linear-gradient(180deg, rgba(235, 245, 255, .89), rgba(216, 235, 252, .91));
+    border-radius: 14px;
+    padding: 5px;
+    border: 1.5px solid rgba(255, 255, 255, .92);
+    box-shadow:
+      0 24px 56px rgba(16, 58, 114, .28),
+      0 0 0 1px rgba(110, 185, 242, .45),
+      inset 0 1px 0 rgba(255, 255, 255, .95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .retro-page[data-overlap="4"] .retro-window,
+  .retro-page[data-overlap="5"] .retro-window {
+    background: linear-gradient(180deg, rgba(252, 254, 255, .90), rgba(231, 245, 255, .88));
+    border-radius: 22px;
+    padding: 7px;
+    border: 1.5px solid rgba(255, 255, 255, .96);
+    box-shadow:
+      0 28px 68px rgba(16, 58, 114, .32),
+      0 0 32px rgba(132, 206, 255, .42),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .retro-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 6px;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    user-select: none;
+    transition: background .95s ease, border-radius .95s ease, padding .95s ease;
+  }
+  .retro-page[data-overlap="2"] .retro-titlebar {
+    background: linear-gradient(90deg, #0e2e88, #2486d6);
+    border-radius: 4px 4px 2px 2px;
+  }
+  .retro-page[data-overlap="3"] .retro-titlebar {
+    background: linear-gradient(90deg, #1b53a6, #49a2e8);
+    border-radius: 10px 10px 4px 4px;
+    padding: 6px 10px;
+  }
+  .retro-page[data-overlap="4"] .retro-titlebar,
+  .retro-page[data-overlap="5"] .retro-titlebar {
+    background: linear-gradient(90deg, #1e5cb0 0%, #48a2ea 55%, #77c6fb 100%);
+    border-radius: 15px 15px 8px 8px;
+    padding: 7px 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  .retro-title-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .retro-title-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #fff5cc, #8fd4ff);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 80, .4);
+    flex-shrink: 0;
+    transition: border-radius .95s ease;
+  }
+  .retro-page[data-overlap="4"] .retro-title-dot,
+  .retro-page[data-overlap="5"] .retro-title-dot {
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255, 245, 195, .85);
+  }
+  .retro-win-btns {
+    display: inline-flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .retro-win-btn {
+    width: 17px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #c0c0c0;
+    color: #000000;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    padding: 0;
+    cursor: pointer;
+    transition: border-radius .9s ease, background .9s ease;
+  }
+  .retro-page[data-overlap="4"] .retro-win-btn,
+  .retro-page[data-overlap="5"] .retro-win-btn {
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .82);
+    border: 1px solid rgba(45, 112, 180, .35);
+    color: #164473;
+  }
+
+  .retro-body {
+    padding: 20px 18px 18px;
+    text-align: center;
+  }
+  .retro-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .retro-kicker {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #000080;
+    transition: color .9s ease;
+  }
+  .retro-page[data-overlap="3"] .retro-kicker,
+  .retro-page[data-overlap="4"] .retro-kicker,
+  .retro-page[data-overlap="5"] .retro-kicker {
+    color: #2b6fb4;
+  }
+  .retro-heading {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.38;
+    color: #081c33;
+    transition: font-family .6s ease, color .9s ease;
+  }
+  .retro-page[data-overlap="4"] .retro-heading,
+  .retro-page[data-overlap="5"] .retro-heading {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #10375c;
+  }
+  .retro-sub {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #294563;
+    max-width: 410px;
+  }
+  .retro-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .win95-btn {
+    background: #c0c0c0;
+    color: #000000;
+    font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif;
+    font-size: 13px;
+    padding: 6px 18px;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #808080, 1px 1px 0 rgba(0, 0, 0, .55);
+    cursor: pointer;
+    transition: border-radius .85s ease, background .85s ease, color .85s ease, border-color .85s ease, box-shadow .85s ease;
+  }
+  .win95-btn:active,
+  .win95-btn.is-tricked {
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    box-shadow: inset 1px 1px #808080, inset -1px -1px #dfdfdf;
+  }
+  .win95-btn:focus-visible {
+    outline: 1px dotted #000000;
+    outline-offset: -4px;
+  }
+  .retro-page[data-overlap="3"] .win95-btn {
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(226,242,255,.9));
+    color: #123e6b;
+    border: 1px solid rgba(74, 143, 208, .48);
+    box-shadow: 0 4px 12px rgba(24, 72, 128, .14);
+  }
+  .retro-page[data-overlap="4"] .win95-btn,
+  .retro-page[data-overlap="5"] .win95-btn {
+    border-radius: 999px;
+    padding: 8px 20px;
+    background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(232,246,255,.92));
+    color: #123e6b;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 500;
+    border: 1px solid rgba(74, 143, 208, .45);
+    box-shadow: 0 6px 16px rgba(24, 72, 128, .16);
+  }
+  .retro-page[data-overlap="4"] .win95-btn.is-primary,
+  .retro-page[data-overlap="5"] .win95-btn.is-primary {
+    background: linear-gradient(180deg, #6ec5ff, #3d8fd0);
+    border-color: #3d8fd0;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(61, 143, 208, .36);
+  }
+
+  /* Boot progress bar */
+  .retro-progress-track {
+    width: min(100%, 270px);
+    height: 24px;
+    padding: 2px;
+    background: #ffffff;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+  }
+  .retro-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: repeating-linear-gradient(90deg, #000080 0 14px, transparent 14px 17px);
+  }
+  .retro-progress-fill.running {
+    animation: retroBootFill 1.85s steps(14) forwards;
+  }
+  @keyframes retroBootFill { from { width: 0%; } to { width: 100%; } }
+
+  /* Classic Win95 teal shutdown easter egg */
+  .retro-shutdown-box {
+    width: 100%;
+    padding: 28px 18px;
+    background: #008080;
+    color: #ffffff;
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .retro-shutdown-box h2 {
+    margin: 0;
+    font-size: 19px;
+    color: #fff6cf;
+  }
+  .retro-shutdown-box p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #e2fafa;
+  }
+
+  /* Compacted Fun Facts sunken Win95 panel */
+  .retro-facts-card {
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    text-align: left;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    transition: border-radius .8s ease;
+  }
+  .retro-facts-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .retro-facts-list li {
+    font-size: 13px;
+    line-height: 1.44;
+    color: #102a46;
+    padding-bottom: 6px;
+    border-bottom: 1px dotted #ccd7e4;
+  }
+  .retro-facts-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .retro-step-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 11.5px;
+    color: #365678;
+  }
+
+  /* Us Together: 3 Polaroids + progressive overlap spotlight */
+  .retro-polaroid-strip {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 2px;
+  }
+  .retro-polaroid {
+    position: relative;
+    width: 114px;
+    padding: 5px 5px 18px;
+    background: #ffffff;
+    border: 1px solid #8c99a8;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, .18);
+    cursor: pointer;
+    text-align: center;
+    transform: rotate(var(--tilt, -3deg));
+    transition: transform .28s cubic-bezier(.2, 1.1, .35, 1), box-shadow .35s ease, border-color .35s ease, border-radius .8s ease;
+  }
+  .retro-polaroid[data-idx="0"] { --tilt: -3.5deg; }
+  .retro-polaroid[data-idx="1"] { --tilt: 2.8deg; }
+  .retro-polaroid[data-idx="2"] { --tilt: -1.8deg; }
+  .retro-polaroid:hover { transform: translateY(-4px) scale(1.05) rotate(0deg); z-index: 4; }
+  .retro-polaroid.is-active {
+    transform: translateY(-6px) scale(1.07) rotate(0deg);
+    z-index: 5;
+    border-color: #3d8fd0;
+    box-shadow: 0 10px 24px rgba(34, 102, 174, .34), 0 0 0 2px rgba(126, 206, 255, .75);
+  }
+  .retro-page[data-overlap="3"] .retro-polaroid,
+  .retro-page[data-overlap="4"] .retro-polaroid {
+    border-radius: 7px;
+  }
+  .retro-polaroid-img {
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    display: block;
+    background: #dcebf7;
+  }
+  .retro-polaroid-cap {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    color: #26486b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .retro-spotlight {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .retro-spotlight-frame {
+    position: relative;
+    width: 100%;
+    height: clamp(190px, 31vh, 270px);
+    background: #10253f;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    overflow: hidden;
+    transition: border-radius .85s ease, box-shadow .85s ease, border-color .85s ease;
+  }
+  .retro-page[data-overlap="3"] .retro-spotlight-frame {
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 10px 24px rgba(18, 60, 114, .22);
+  }
+  .retro-page[data-overlap="4"] .retro-spotlight-frame {
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, .95);
+    box-shadow: 0 14px 32px rgba(20, 70, 134, .30), 0 0 22px rgba(143, 212, 255, .52);
+  }
+  .retro-spotlight-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .retro-flash-img.is-flashing {
+    animation: retroFlashReveal 1.35s cubic-bezier(.22, .8, .28, 1) both;
+  }
+  @keyframes retroFlashReveal {
+    0%   { filter: brightness(.08) contrast(1.25); transform: scale(1.03); }
+    36%  { filter: brightness(.12) contrast(1.2); transform: scale(1.02); }
+    52%  { filter: brightness(1.65) saturate(1.12); transform: scale(1); }
+    100% { filter: brightness(1) saturate(1); transform: scale(1); }
+  }
+  .retro-spotlight-caption {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #163b61;
+    min-height: 2.8em;
+  }
+  .retro-overlap-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    letter-spacing: .06em;
+    background: rgba(255, 255, 255, .62);
+    color: #1e5791;
+    border: 1px solid rgba(74, 143, 208, .32);
+  }
+
+  /* Interactive Envelope + Bird Burst */
+  .retro-envelope-btn {
+    position: relative;
+    width: 248px;
+    height: 156px;
+    margin: 6px auto 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    perspective: 700px;
+    transition: transform .35s ease, height .4s ease, margin .4s ease, opacity .35s ease;
+  }
+  .retro-envelope-btn:hover { transform: translateY(-4px); }
+  .retro-envelope-btn.is-compact {
+    height: 82px;
+    margin: 46px auto -20px;
+    transform: scale(.50);
+    transform-origin: center top;
+    pointer-events: none;
+  }
+  .retro-envelope-body {
+    position: absolute;
+    inset: 0;
+    border-radius: 0 0 12px 12px;
+    background: linear-gradient(160deg, #ff9fb2, #ff7a98);
+    box-shadow: 0 12px 26px rgba(32, 68, 120, .24);
+    overflow: hidden;
+  }
+  .retro-envelope-body::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 124px solid #ff829e;
+    border-right: 124px solid #ff829e;
+    border-bottom: 78px solid #f25f84;
+    border-top: 78px solid transparent;
+  }
+  .retro-envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 124px solid transparent;
+    border-right: 124px solid transparent;
+    border-top: 86px solid #ffb2c2;
+    transform-origin: top;
+    transition: transform .55s cubic-bezier(.2, .85, .3, 1);
+    z-index: 3;
+  }
+  .retro-envelope-seal {
+    position: absolute;
+    left: 50%;
+    top: 66px;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #98d8ff, #4293db);
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(32, 86, 150, .34);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .retro-envelope-btn.is-open .retro-envelope-flap { transform: rotateX(180deg); z-index: 1; }
+  .retro-envelope-btn.is-open .retro-envelope-seal { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+
+  .retro-letter-sheet {
+    width: 100%;
+    background: rgba(255, 255, 255, .96);
+    border: 1.5px solid rgba(112, 174, 232, .55);
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+    text-align: left;
+    box-shadow: 0 12px 30px rgba(20, 62, 118, .18);
+  }
+  .retro-letter-scroll {
+    max-height: 255px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+  .retro-letter-scroll p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.58;
+    color: #133558;
+    white-space: pre-line;
+  }
+  .retro-letter-scroll p:last-child { margin-bottom: 0; }
+  .retro-letter-more {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(94, 152, 210, .55);
+  }
+
+  .retro-bird {
+    position: fixed;
+    pointer-events: none;
+    z-index: 42;
+    opacity: 0;
+    filter: drop-shadow(0 4px 6px rgba(18, 56, 102, .22));
+    animation: retroBirdFly var(--dur, 2.2s) cubic-bezier(.16, .84, .32, 1) forwards;
+  }
+  @keyframes retroBirdFly {
+    0%   { transform: translate(0, 0) scale(.55); opacity: 1; }
+    100% { transform: translate(var(--bx), var(--by)) scale(1.45) rotate(var(--br)); opacity: 0; }
+  }
+
+  .retro-heart-pulse {
+    font-size: 54px;
+    line-height: 1;
+    animation: retroHeartbeat 1.25s infinite;
+  }
+  @keyframes retroHeartbeat {
+    0%, 28%, 70%, 100% { transform: scale(1); }
+    14%, 42%           { transform: scale(1.18); }
+  }
+  .retro-confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 40;
   }
 </style>
 </head>
@@ -2150,6 +3158,188 @@
         <!-- Procedural drifting petals & golden sparkles -->
         <g id="finalePetals"></g>
       </svg>
+    </div>
+
+    <div class="finale-glitch-wrap" id="finaleGlitchWrap">
+      <button type="button" class="finale-glitch-btn" id="finaleGlitchBtn" data-text="wanna see it again?">
+        <span id="finaleGlitchText">wanna see it again?</span>
+        <span class="finale-glitch-cursor" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Full-screen CRT glitch transition curtain -->
+  <div class="glitch-curtain" id="glitchCurtain" aria-hidden="true"></div>
+
+  <!-- ============ REMASTERED RETRO SECTION (OLD -> NEW OVERLAP) ============ -->
+  <section class="retro-page" id="retroPage" data-overlap="0" aria-label="Remastered retro keepsake" hidden inert>
+    <div class="retro-backdrop" aria-hidden="true">
+      <div class="retro-bloom-sun"></div>
+      <div class="retro-cloud rc1"></div>
+      <div class="retro-cloud rc2"></div>
+      <div class="retro-cloud rc3"></div>
+      <div class="retro-cloud rc4"></div>
+      <div class="retro-cloud rc5"></div>
+      <div class="retro-cloud rc6"></div>
+    </div>
+
+    <canvas class="retro-confetti-canvas" id="retroConfetti" aria-hidden="true" hidden></canvas>
+
+    <div class="retro-topbar">
+      <button type="button" class="retro-nav-pill" id="retroBackHeart">← Back to heart</button>
+      <button type="button" class="retro-nav-pill" id="retroBackFinale">Blue garden</button>
+    </div>
+
+    <div class="retro-window-shell">
+      <svg class="retro-floral-svg" id="retroFloralSvg" viewBox="0 0 640 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="retroFlowerGold" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#fffef2"/>
+            <stop offset="55%" stop-color="#ffe184"/>
+            <stop offset="100%" stop-color="#e3a83b"/>
+          </radialGradient>
+        </defs>
+        <g id="retroFloralLvl1" class="retro-floral-layer lvl-1"></g>
+        <g id="retroFloralLvl2" class="retro-floral-layer lvl-2"></g>
+        <g id="retroFloralLvl3" class="retro-floral-layer lvl-3"></g>
+        <g id="retroFloralLvl4" class="retro-floral-layer lvl-4"></g>
+      </svg>
+
+      <svg class="retro-crown-svg" id="retroCrownSvg" viewBox="0 0 560 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g id="retroCrownLvl3" class="retro-floral-layer lvl-3"></g>
+        <g id="retroCrownLvl4" class="retro-floral-layer lvl-4"></g>
+      </svg>
+
+      <div class="retro-window" id="retroWindow" role="region" aria-labelledby="retroWindowTitle">
+        <div class="retro-titlebar">
+          <span class="retro-title-left">
+            <span class="retro-title-dot" aria-hidden="true"></span>
+            <span id="retroWindowTitle">Keepsake.exe</span>
+          </span>
+          <span class="retro-win-btns">
+            <button type="button" class="retro-win-btn" id="retroMinBtn" aria-label="Minimize to blue garden">_</button>
+            <button type="button" class="retro-win-btn" id="retroCloseBtn" aria-label="Close to heart deck">×</button>
+          </span>
+        </div>
+
+        <div class="retro-body">
+          <!-- Stage 0: Boot -->
+          <div class="retro-stage" id="retroStageBoot">
+            <p class="retro-kicker">System Boot</p>
+            <p class="retro-sub" id="retroBootLabel">Loading…</p>
+            <div class="retro-progress-track" aria-hidden="true">
+              <div class="retro-progress-fill" id="retroBootFill"></div>
+            </div>
+            <div class="retro-btn-row">
+              <button type="button" class="win95-btn is-primary" id="retroBootSkip">Open</button>
+            </div>
+          </div>
+
+          <!-- Stage 1: Compacted Icebreaker & Check-in -->
+          <div class="retro-stage" id="retroStageIce" hidden>
+            <h2 class="retro-heading" id="retroIceHeading">Hello</h2>
+            <div class="retro-btn-row" id="retroIcePrankRow">
+              <button type="button" class="win95-btn" id="retroTrickA">Hi</button>
+              <button type="button" class="win95-btn" id="retroTrickB">Hello</button>
+            </div>
+            <div class="retro-stage" id="retroIceCheckin" hidden>
+              <p class="retro-sub" id="retroCheckinText"></p>
+              <div class="retro-btn-row">
+                <button type="button" class="win95-btn is-primary" id="retroCheckinYes">Yes</button>
+                <button type="button" class="win95-btn" id="retroCheckinNo">No</button>
+              </div>
+            </div>
+            <div class="retro-shutdown-box" id="retroShutdownBox" hidden>
+              <h2 id="retroShutdownTitle"></h2>
+              <p id="retroShutdownSub"></p>
+              <button type="button" class="win95-btn" id="retroShutdownReturn">Go back</button>
+            </div>
+          </div>
+
+          <!-- Stage 2: Compacted 28 Reasons (4 thematic groups + View All toggle) -->
+          <div class="retro-stage" id="retroStageFacts" hidden>
+            <p class="retro-kicker" id="retroFactsKicker">Notes</p>
+            <h2 class="retro-heading" id="retroFactsTitle">Notes</h2>
+            <div class="retro-facts-card" id="retroFactsCard">
+              <ul class="retro-facts-list" id="retroFactsList"></ul>
+            </div>
+            <div class="retro-step-meta">
+              <span id="retroFactsProgress">Part 1 of 4</span>
+              <button type="button" class="win95-btn" id="retroFactsToggleAll">Reveal All 28</button>
+            </div>
+            <div class="retro-btn-row">
+              <button type="button" class="win95-btn" id="retroFactsPrev">← Previous</button>
+              <button type="button" class="win95-btn is-primary" id="retroFactsNext">Next →</button>
+            </div>
+          </div>
+
+          <!-- Stage 3: Us Together (3 Photos + Progressive Old -> New Overlap) -->
+          <div class="retro-stage" id="retroStagePhotos" hidden>
+            <span class="retro-overlap-badge" id="retroOverlapBadge">Memory 1 of 3</span>
+            <h2 class="retro-heading" id="retroPhotosHeading">Together</h2>
+            <p class="retro-sub" id="retroPhotosSub"></p>
+
+            <div class="retro-polaroid-strip" id="retroPolaroidStrip" role="tablist" aria-label="Memory photos"></div>
+
+            <div class="retro-spotlight">
+              <div class="retro-spotlight-frame">
+                <img class="retro-spotlight-img retro-flash-img" id="retroSpotlightImg" alt="">
+              </div>
+              <p class="retro-spotlight-caption" id="retroSpotlightCaption"></p>
+            </div>
+
+            <div class="retro-btn-row">
+              <button type="button" class="win95-btn" id="retroPhotoPrev">← Back</button>
+              <button type="button" class="win95-btn is-primary" id="retroPhotoNext">Next photo →</button>
+            </div>
+          </div>
+
+          <!-- Stage 4: Interactive Envelope + 16-Bird Explosion + Full Letter -->
+          <div class="retro-stage" id="retroStageEnvelope" hidden>
+            <h2 class="retro-heading" id="retroEnvHeading">A Note</h2>
+            <p class="retro-sub" id="retroEnvSub"></p>
+
+            <button type="button" class="retro-envelope-btn" id="retroEnvelopeBtn" aria-label="Open envelope">
+              <span class="retro-envelope-flap" aria-hidden="true"></span>
+              <span class="retro-envelope-body" aria-hidden="true"></span>
+              <span class="retro-envelope-seal" aria-hidden="true">✦</span>
+            </button>
+
+            <div class="retro-letter-sheet" id="retroLetterSheet" hidden>
+              <div class="retro-letter-scroll" id="retroLetterScroll">
+                <p id="retroLetterIntro"></p>
+                <div class="retro-letter-more" id="retroLetterMore" hidden></div>
+              </div>
+              <div class="retro-btn-row" style="margin-top: 12px;">
+                <button type="button" class="win95-btn is-primary" id="retroOpenMoreBtn">Open More</button>
+                <button type="button" class="win95-btn is-primary" id="retroToFinaleBtn" hidden>Continue →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 5: Playful Finale (Runaway No + Self-Contained Confetti, Zero Webhook) -->
+          <div class="retro-stage" id="retroStageFinale" hidden>
+            <div id="retroQuestionBox" class="retro-stage">
+              <h2 class="retro-heading" id="retroFinaleQuestion">Question</h2>
+              <div class="retro-btn-row" id="retroFinaleBtnRow" style="min-height: 48px;">
+                <button type="button" class="win95-btn is-primary" id="retroYesBtn">Yes</button>
+                <button type="button" class="win95-btn" id="retroNoBtn">No</button>
+              </div>
+            </div>
+
+            <div id="retroCelebrationBox" class="retro-stage" hidden>
+              <h2 class="retro-heading" id="retroCelebrateTitle">Yay!</h2>
+              <div class="retro-heart-pulse" aria-hidden="true">💙</div>
+              <p class="retro-sub" id="retroCelebrateSub"></p>
+              <div class="retro-btn-row">
+                <button type="button" class="win95-btn is-primary" id="retroDoneHeart">← Back to heart</button>
+                <button type="button" class="win95-btn" id="retroDoneFinale">Blue garden</button>
+                <button type="button" class="win95-btn" id="retroDoneReplay">Replay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3212,8 +4402,12 @@
     return (hashStr || '') === '#finale';
   }
 
+  function isRetroHash(hashStr) {
+    return (hashStr || '') === '#retro';
+  }
+
   function hasSubRouteHash(hashStr) {
-    return isFinaleHash(hashStr) || parseMemorySlotFromHash(hashStr) !== null;
+    return isFinaleHash(hashStr) || isRetroHash(hashStr) || parseMemorySlotFromHash(hashStr) !== null;
   }
 
   function clearBlueBloom() {
@@ -3818,6 +5012,9 @@
         buildCornerVines({ immediate: true });
       }
       clearFinaleScene();
+      clearRetroEffects();
+      retroPage.hidden = true;
+      retroPage.inert = true;
       finalePage.hidden = true;
       finalePage.inert = true;
       finalePage.classList.remove('is-entering', 'is-playing', 'settled');
@@ -4436,6 +5633,9 @@
 
     const applyDom = () => {
       hideCornerVines();
+      clearRetroEffects();
+      retroPage.hidden = true;
+      retroPage.inert = true;
       stage.hidden = true;
       stage.inert = true;
       controlsEl.hidden = true;
@@ -4507,6 +5707,839 @@
     runViewTransition(applyDom, afterDom);
   }
 
+  /* ================================================================== */
+  /*  1d. GLITCH PORTAL + REMASTERED RETRO SECTION (OLD -> NEW OVERLAP) */
+  /* ================================================================== */
+  let RETRO_DATA = null;
+
+  const finaleGlitchWrap   = document.getElementById('finaleGlitchWrap');
+  const finaleGlitchBtn    = document.getElementById('finaleGlitchBtn');
+  const finaleGlitchText   = document.getElementById('finaleGlitchText');
+  const glitchCurtain      = document.getElementById('glitchCurtain');
+  const retroPage          = document.getElementById('retroPage');
+  const retroConfetti      = document.getElementById('retroConfetti');
+  const retroBackHeart     = document.getElementById('retroBackHeart');
+  const retroBackFinale    = document.getElementById('retroBackFinale');
+  const retroMinBtn        = document.getElementById('retroMinBtn');
+  const retroCloseBtn      = document.getElementById('retroCloseBtn');
+  const retroWindowTitle   = document.getElementById('retroWindowTitle');
+  const retroFloralLvl1    = document.getElementById('retroFloralLvl1');
+  const retroFloralLvl2    = document.getElementById('retroFloralLvl2');
+  const retroFloralLvl3    = document.getElementById('retroFloralLvl3');
+  const retroFloralLvl4    = document.getElementById('retroFloralLvl4');
+  const retroCrownLvl3     = document.getElementById('retroCrownLvl3');
+  const retroCrownLvl4     = document.getElementById('retroCrownLvl4');
+
+  const retroStageBoot     = document.getElementById('retroStageBoot');
+  const retroBootLabel     = document.getElementById('retroBootLabel');
+  const retroBootFill      = document.getElementById('retroBootFill');
+  const retroBootSkip      = document.getElementById('retroBootSkip');
+
+  const retroStageIce      = document.getElementById('retroStageIce');
+  const retroIceHeading    = document.getElementById('retroIceHeading');
+  const retroIcePrankRow   = document.getElementById('retroIcePrankRow');
+  const retroTrickA        = document.getElementById('retroTrickA');
+  const retroTrickB        = document.getElementById('retroTrickB');
+  const retroIceCheckin    = document.getElementById('retroIceCheckin');
+  const retroCheckinText   = document.getElementById('retroCheckinText');
+  const retroCheckinYes    = document.getElementById('retroCheckinYes');
+  const retroCheckinNo     = document.getElementById('retroCheckinNo');
+  const retroShutdownBox   = document.getElementById('retroShutdownBox');
+  const retroShutdownTitle = document.getElementById('retroShutdownTitle');
+  const retroShutdownSub   = document.getElementById('retroShutdownSub');
+  const retroShutdownRet   = document.getElementById('retroShutdownReturn');
+
+  const retroStageFacts    = document.getElementById('retroStageFacts');
+  const retroFactsKicker   = document.getElementById('retroFactsKicker');
+  const retroFactsTitle    = document.getElementById('retroFactsTitle');
+  const retroFactsCard     = document.getElementById('retroFactsCard');
+  const retroFactsList     = document.getElementById('retroFactsList');
+  const retroFactsProgress = document.getElementById('retroFactsProgress');
+  const retroFactsToggle   = document.getElementById('retroFactsToggleAll');
+  const retroFactsPrev     = document.getElementById('retroFactsPrev');
+  const retroFactsNext     = document.getElementById('retroFactsNext');
+
+  const retroStagePhotos   = document.getElementById('retroStagePhotos');
+  const retroOverlapBadge  = document.getElementById('retroOverlapBadge');
+  const retroPhotosHeading = document.getElementById('retroPhotosHeading');
+  const retroPhotosSub     = document.getElementById('retroPhotosSub');
+  const retroPolaroidStrip = document.getElementById('retroPolaroidStrip');
+  const retroSpotlightImg  = document.getElementById('retroSpotlightImg');
+  const retroSpotlightCap  = document.getElementById('retroSpotlightCaption');
+  const retroPhotoPrev     = document.getElementById('retroPhotoPrev');
+  const retroPhotoNext     = document.getElementById('retroPhotoNext');
+
+  const retroStageEnvelope = document.getElementById('retroStageEnvelope');
+  const retroEnvHeading    = document.getElementById('retroEnvHeading');
+  const retroEnvSub        = document.getElementById('retroEnvSub');
+  const retroEnvelopeBtn   = document.getElementById('retroEnvelopeBtn');
+  const retroLetterSheet   = document.getElementById('retroLetterSheet');
+  const retroLetterScroll  = document.getElementById('retroLetterScroll');
+  const retroLetterIntro   = document.getElementById('retroLetterIntro');
+  const retroLetterMore    = document.getElementById('retroLetterMore');
+  const retroOpenMoreBtn   = document.getElementById('retroOpenMoreBtn');
+  const retroToFinaleBtn   = document.getElementById('retroToFinaleBtn');
+
+  const retroStageFinale   = document.getElementById('retroStageFinale');
+  const retroQuestionBox   = document.getElementById('retroQuestionBox');
+  const retroFinaleBtnRow  = document.getElementById('retroFinaleBtnRow');
+  const retroFinaleQ       = document.getElementById('retroFinaleQuestion');
+  const retroYesBtn        = document.getElementById('retroYesBtn');
+  const retroNoBtn         = document.getElementById('retroNoBtn');
+  const retroCelebrateBox  = document.getElementById('retroCelebrationBox');
+  const retroCelebrateTit  = document.getElementById('retroCelebrateTitle');
+  const retroCelebrateSub  = document.getElementById('retroCelebrateSub');
+  const retroDoneHeart     = document.getElementById('retroDoneHeart');
+  const retroDoneFinale    = document.getElementById('retroDoneFinale');
+  const retroDoneReplay    = document.getElementById('retroDoneReplay');
+
+  const retroStages = [
+    retroStageBoot, retroStageIce, retroStageFacts,
+    retroStagePhotos, retroStageEnvelope, retroStageFinale
+  ];
+
+  let retroBootTimer     = null;
+  let glitchMidTimer     = null;
+  let glitchEndTimer     = null;
+  let retroConfettiRaf   = null;
+  let retroFloralBuilt   = false;
+  let retroFactGroupIdx  = 0;
+  let retroFactsShowAll  = false;
+  let retroPhotoIdx      = 0;
+  let retroEnvelopeOpen  = false;
+
+  function addRetroSvgFlower(parent, x, y, r, kind) {
+    const g = svgEl('g', { transform: `translate(${x} ${y}) rotate(${((x * 13 + y * 7) % 50) - 25})` });
+    if (kind === 'baby') {
+      for (let k = 0; k < 5; k++) {
+        g.appendChild(svgEl('ellipse', {
+          cx: 0, cy: (-r * 0.56).toFixed(1),
+          rx: (r * 0.34).toFixed(1), ry: (r * 0.56).toFixed(1),
+          transform: `rotate(${k * 72})`,
+          fill: k % 2 ? '#eef8ff' : '#ffffff',
+          stroke: 'rgba(116,174,224,.35)', 'stroke-width': '0.5'
+        }));
+      }
+      g.appendChild(svgEl('circle', { r: (r * 0.22).toFixed(1), fill: '#fff3c4' }));
+    } else {
+      const petals = kind === 'focal' ? 8 : 5;
+      for (let k = 0; k < petals; k++) {
+        g.appendChild(svgEl('ellipse', {
+          cx: 0, cy: (-r * 0.58).toFixed(1),
+          rx: (r * (kind === 'focal' ? 0.36 : 0.45)).toFixed(1),
+          ry: (r * 0.62).toFixed(1),
+          transform: `rotate(${(360 / petals) * k})`,
+          fill: k % 2 ? '#a8ddff' : '#58a8ee',
+          stroke: 'rgba(30,78,140,.34)', 'stroke-width': '0.6'
+        }));
+      }
+      g.appendChild(svgEl('circle', {
+        r: (r * 0.28).toFixed(1),
+        fill: 'url(#retroFlowerGold)',
+        stroke: '#fffef2', 'stroke-width': '0.7'
+      }));
+    }
+    parent.appendChild(g);
+  }
+
+  function addRetroSvgLeaf(parent, x, y, deg, s) {
+    const g = svgEl('g', { transform: `translate(${x} ${y}) rotate(${deg})` });
+    g.appendChild(svgEl('path', {
+      d: `M0,0 C${(-5 * s).toFixed(1)},${(-6 * s).toFixed(1)} ${(-4.5 * s).toFixed(1)},${(-14 * s).toFixed(1)} 0,${(-20 * s).toFixed(1)} C${(4.5 * s).toFixed(1)},${(-14 * s).toFixed(1)} ${(5 * s).toFixed(1)},${(-6 * s).toFixed(1)} 0,0 Z`,
+      fill: '#5c9a8b', stroke: 'rgba(28,74,78,.28)', 'stroke-width': '0.5'
+    }));
+    parent.appendChild(g);
+  }
+
+  function buildRetroOverlapFlorals() {
+    if (retroFloralBuilt) return;
+    retroFloralBuilt = true;
+
+    // Level 1 (Fun Facts): gentle baby's breath hints peeking behind corners
+    [[64, 540, 8], [84, 558, 6.5], [52, 514, 7], [574, 86, 8], [592, 108, 6.5], [552, 72, 7]].forEach(p => {
+      addRetroSvgFlower(retroFloralLvl1, p[0], p[1], p[2], 'baby');
+    });
+    retroFloralLvl1.appendChild(svgEl('path', {
+      d: 'M24,578 Q46,542 78,522 M616,44 Q584,74 552,92',
+      fill: 'none', stroke: '#609884', 'stroke-width': '2', 'stroke-linecap': 'round', opacity: '.75'
+    }));
+
+    // Level 2 (Photo 1): first sky-blue forget-me-nots & vines creeping from bottom-left and top-right
+    retroFloralLvl2.appendChild(svgEl('path', {
+      d: 'M14,562 Q42,482 72,440 M626,56 Q596,126 568,176',
+      fill: 'none', stroke: '#528c7a', 'stroke-width': '2.4', 'stroke-linecap': 'round'
+    }));
+    [[48, 496, -34, 1], [62, 462, 28, .9], [588, 120, 146, 1], [574, 154, -148, .9]].forEach(l => {
+      addRetroSvgLeaf(retroFloralLvl2, l[0], l[1], l[2], l[3]);
+    });
+    [[56, 512, 15, 'fmn'], [78, 446, 12, 'fmn'], [36, 464, 8, 'baby'],
+     [584, 104, 15, 'fmn'], [564, 168, 12, 'fmn'], [602, 148, 8, 'baby']].forEach(p => {
+      addRetroSvgFlower(retroFloralLvl2, p[0], p[1], p[2], p[3]);
+    });
+
+    // Level 3 (Photo 2): opposite corners bloom + drifting blue petals
+    retroFloralLvl3.appendChild(svgEl('path', {
+      d: 'M18,54 Q52,118 82,168 M622,566 Q586,496 554,446',
+      fill: 'none', stroke: '#4d8776', 'stroke-width': '2.5', 'stroke-linecap': 'round'
+    }));
+    [[46, 108, 134, 1.05], [68, 146, -142, .95], [590, 508, -42, 1.05], [568, 470, 38, .95]].forEach(l => {
+      addRetroSvgLeaf(retroFloralLvl3, l[0], l[1], l[2], l[3]);
+    });
+    [[48, 92, 17, 'focal'], [78, 156, 12.5, 'fmn'], [94, 128, 7.5, 'baby'],
+     [590, 524, 17, 'focal'], [558, 456, 12.5, 'fmn'], [542, 488, 7.5, 'baby']].forEach(p => {
+      addRetroSvgFlower(retroFloralLvl3, p[0], p[1], p[2], p[3]);
+    });
+
+    // Level 4 (Photo 3 & Envelope/Finale): full crown wreath, focal blooms, floating petals & sparkles
+    retroFloralLvl4.appendChild(svgEl('path', {
+      d: 'M78,42 Q200,8 320,24 Q440,8 562,42 M86,584 Q205,612 320,598 Q435,612 554,584',
+      fill: 'none', stroke: '#5a9484', 'stroke-width': '2.2', 'stroke-linecap': 'round', opacity: '.86'
+    }));
+    [[146, 26, 16, 'focal'], [238, 18, 12, 'fmn'], [320, 22, 15, 'focal'],
+     [402, 18, 12, 'fmn'], [494, 26, 16, 'focal'],
+     [190, 22, 7.5, 'baby'], [280, 14, 7, 'baby'], [360, 14, 7, 'baby'], [450, 22, 7.5, 'baby'],
+     [168, 594, 14, 'fmn'], [320, 600, 16, 'focal'], [472, 594, 14, 'fmn'],
+     [242, 602, 8, 'baby'], [398, 602, 8, 'baby']].forEach(p => {
+      addRetroSvgFlower(retroFloralLvl4, p[0], p[1], p[2], p[3]);
+    });
+    [[96, 62, 6], [546, 62, 6], [320, 4, 5.2], [44, 308, 5.4], [596, 308, 5.4], [108, 566, 5.2], [532, 566, 5.2]].forEach((sp, idx) => {
+      const sg = svgEl('g', { transform: `translate(${sp[0]} ${sp[1]})` });
+      const star = svgEl('path', {
+        class: 'retro-floral-spark',
+        d: `M0,${-sp[2] * 2} Q0,0 ${sp[2] * 2},0 Q0,0 0,${sp[2] * 2} Q0,0 ${-sp[2] * 2},0 Q0,0 0,${-sp[2] * 2} Z`,
+        fill: idx % 2 === 0 ? '#fff6cf' : '#ffffff',
+        stroke: idx % 2 === 0 ? '#f0c259' : '#96d4ff', 'stroke-width': '0.6'
+      });
+      star.style.animationDelay = (idx * 0.45).toFixed(2) + 's';
+      sg.appendChild(star);
+      retroFloralLvl4.appendChild(sg);
+    });
+    [[24, 240], [616, 232], [32, 376], [608, 384]].forEach((pt, idx) => {
+      const pg = svgEl('g', { transform: `translate(${pt[0]} ${pt[1]})` });
+      const petal = svgEl('path', {
+        class: 'retro-floral-petal',
+        d: 'M0,-8 C5.5,-4.5 6,4.5 0,8.5 C-6,4.5 -5.5,-4.5 0,-8 Z',
+        fill: idx % 2 ? '#b8e3ff' : '#ffffff',
+        stroke: 'rgba(65,134,205,.32)', 'stroke-width': '0.6'
+      });
+      petal.style.animationDelay = (idx * 0.9).toFixed(2) + 's';
+      pg.appendChild(petal);
+      retroFloralLvl4.appendChild(pg);
+    });
+
+    // Dedicated top floral crown overlapping the upper window edge (always visible on tall & short windows!)
+    if (retroCrownLvl3) {
+      retroCrownLvl3.appendChild(svgEl('path', {
+        d: 'M34,68 Q78,24 148,34 M526,68 Q482,24 412,34',
+        fill: 'none', stroke: '#4f8c7a', 'stroke-width': '2.3', 'stroke-linecap': 'round'
+      }));
+      [[78, 44, -28, .95], [122, 34, 24, .9], [482, 44, 28, .95], [438, 34, -24, .9]].forEach(l => {
+        addRetroSvgLeaf(retroCrownLvl3, l[0], l[1], l[2], l[3]);
+      });
+      [[52, 54, 15, 'focal'], [104, 34, 11.5, 'fmn'], [148, 34, 7.5, 'baby'],
+       [508, 54, 15, 'focal'], [456, 34, 11.5, 'fmn'], [412, 34, 7.5, 'baby']].forEach(p => {
+        addRetroSvgFlower(retroCrownLvl3, p[0], p[1], p[2], p[3]);
+      });
+    }
+    if (retroCrownLvl4) {
+      retroCrownLvl4.appendChild(svgEl('path', {
+        d: 'M140,36 Q280,8 420,36',
+        fill: 'none', stroke: '#5a9786', 'stroke-width': '2.2', 'stroke-linecap': 'round'
+      }));
+      [[210, 26, -34, .9], [350, 26, 34, .9]].forEach(l => {
+        addRetroSvgLeaf(retroCrownLvl4, l[0], l[1], l[2], l[3]);
+      });
+      [[192, 26, 13.5, 'fmn'], [246, 20, 11.5, 'fmn'], [280, 24, 16.5, 'focal'],
+       [314, 20, 11.5, 'fmn'], [368, 26, 13.5, 'fmn'],
+       [164, 32, 7.5, 'baby'], [220, 18, 7, 'baby'], [340, 18, 7, 'baby'], [396, 32, 7.5, 'baby']].forEach(p => {
+        addRetroSvgFlower(retroCrownLvl4, p[0], p[1], p[2], p[3]);
+      });
+      [[124, 18, 5.2], [280, 5, 5.8], [436, 18, 5.2]].forEach((sp, idx) => {
+        const sg = svgEl('g', { transform: `translate(${sp[0]} ${sp[1]})` });
+        const star = svgEl('path', {
+          class: 'retro-floral-spark',
+          d: `M0,${-sp[2] * 2} Q0,0 ${sp[2] * 2},0 Q0,0 0,${sp[2] * 2} Q0,0 ${-sp[2] * 2},0 Q0,0 0,${-sp[2] * 2} Z`,
+          fill: idx === 1 ? '#fff6cf' : '#ffffff',
+          stroke: idx === 1 ? '#f0c259' : '#96d4ff', 'stroke-width': '0.6'
+        });
+        star.style.animationDelay = (idx * 0.55).toFixed(2) + 's';
+        sg.appendChild(star);
+        retroCrownLvl4.appendChild(sg);
+      });
+    }
+  }
+
+  function clearRetroBirds() {
+    document.querySelectorAll('.retro-bird').forEach(el => el.remove());
+  }
+
+  function stopRetroConfetti() {
+    if (retroConfettiRaf !== null) {
+      cancelAnimationFrame(retroConfettiRaf);
+      retroConfettiRaf = null;
+    }
+    if (retroConfetti) {
+      const ctx = retroConfetti.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, retroConfetti.width, retroConfetti.height);
+      retroConfetti.hidden = true;
+    }
+  }
+
+  function resetRetroNoButton() {
+    if (!retroNoBtn) return;
+    if (retroFinaleBtnRow && retroNoBtn.parentNode !== retroFinaleBtnRow) {
+      retroFinaleBtnRow.appendChild(retroNoBtn);
+    }
+    retroNoBtn.style.position = '';
+    retroNoBtn.style.left = '';
+    retroNoBtn.style.top = '';
+    retroNoBtn.style.zIndex = '';
+    retroNoBtn.hidden = false;
+  }
+
+  function clearRetroEffects() {
+    if (retroBootTimer) { clearTimeout(retroBootTimer); retroBootTimer = null; }
+    if (glitchMidTimer) { clearTimeout(glitchMidTimer); glitchMidTimer = null; }
+    if (glitchEndTimer) { clearTimeout(glitchEndTimer); glitchEndTimer = null; }
+    glitchCurtain.classList.remove('active');
+    clearRetroBirds();
+    stopRetroConfetti();
+    resetRetroNoButton();
+  }
+
+  function setRetroOverlap(level) {
+    retroPage.dataset.overlap = String(Math.max(0, Math.min(5, level)));
+  }
+
+  function showRetroStage(name) {
+    if (retroBootTimer) { clearTimeout(retroBootTimer); retroBootTimer = null; }
+    retroStages.forEach(st => { st.hidden = true; });
+    resetRetroNoButton();
+
+    if (name === 'boot') {
+      setRetroOverlap(0);
+      retroStageBoot.hidden = false;
+      retroBootFill.classList.remove('running');
+      void retroBootFill.offsetWidth;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        retroBootFill.style.width = '100%';
+      } else {
+        retroBootFill.style.width = '';
+        retroBootFill.classList.add('running');
+        retroBootTimer = setTimeout(() => {
+          retroBootTimer = null;
+          if (!retroPage.hidden && !retroStageBoot.hidden) {
+            showRetroStage('ice');
+          }
+        }, 2050);
+      }
+      return;
+    }
+
+    if (name === 'ice') {
+      setRetroOverlap(0);
+      const ice = (RETRO_DATA && RETRO_DATA.icebreaker) || {};
+      retroIceHeading.textContent = ice.heading || 'Hi!';
+      retroIcePrankRow.hidden = false;
+      retroIceCheckin.hidden = true;
+      retroShutdownBox.hidden = true;
+      retroTrickA.textContent = (ice.buttons && ice.buttons[0]) || 'Hi';
+      retroTrickB.textContent = (ice.buttons && ice.buttons[1]) || 'Hello';
+      retroTrickA.classList.remove('is-tricked');
+      retroTrickB.classList.remove('is-tricked');
+      retroStageIce.hidden = false;
+      return;
+    }
+
+    if (name === 'facts') {
+      setRetroOverlap(1);
+      retroStageFacts.hidden = false;
+      renderRetroFacts();
+      return;
+    }
+
+    if (name === 'photos') {
+      retroStagePhotos.hidden = false;
+      selectRetroPhoto(retroPhotoIdx, { flash: false });
+      return;
+    }
+
+    if (name === 'envelope') {
+      setRetroOverlap(5);
+      retroStageEnvelope.hidden = false;
+      retroEnvelopeOpen = false;
+      retroEnvelopeBtn.classList.remove('is-open', 'is-compact');
+      retroEnvelopeBtn.hidden = false;
+      retroEnvSub.hidden = false;
+      retroLetterSheet.hidden = true;
+      retroLetterMore.hidden = true;
+      retroOpenMoreBtn.hidden = false;
+      retroToFinaleBtn.hidden = true;
+      return;
+    }
+
+    if (name === 'finale') {
+      setRetroOverlap(5);
+      retroStageFinale.hidden = false;
+      retroQuestionBox.hidden = false;
+      retroCelebrateBox.hidden = true;
+      stopRetroConfetti();
+      return;
+    }
+  }
+
+  function renderRetroFacts() {
+    const groups = (RETRO_DATA && Array.isArray(RETRO_DATA.factGroups)) ? RETRO_DATA.factGroups : [];
+    retroFactsList.innerHTML = '';
+    if (!groups.length) return;
+
+    if (retroFactsShowAll) {
+      retroFactsKicker.textContent = 'All 28 Reasons';
+      retroFactsTitle.textContent = 'Every Single One';
+      groups.forEach(g => {
+        (g.items || []).forEach(line => {
+          const li = document.createElement('li');
+          li.textContent = line;
+          retroFactsList.appendChild(li);
+        });
+      });
+      retroFactsProgress.textContent = 'Showing all 28';
+      retroFactsToggle.textContent = 'Show by Chapter';
+      retroFactsPrev.hidden = true;
+      retroFactsNext.textContent = 'Continue to Photos →';
+    } else {
+      retroFactGroupIdx = Math.max(0, Math.min(groups.length - 1, retroFactGroupIdx));
+      const grp = groups[retroFactGroupIdx];
+      retroFactsKicker.textContent = grp.kicker || ('Part ' + (retroFactGroupIdx + 1));
+      retroFactsTitle.textContent = grp.title || '';
+      (grp.items || []).forEach(line => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        retroFactsList.appendChild(li);
+      });
+      retroFactsProgress.textContent = `Part ${retroFactGroupIdx + 1} of ${groups.length}`;
+      retroFactsToggle.textContent = 'Reveal All 28';
+      retroFactsPrev.hidden = retroFactGroupIdx === 0;
+      retroFactsNext.textContent = retroFactGroupIdx === groups.length - 1 ? 'Continue to Photos →' : 'Next →';
+    }
+    retroFactsCard.scrollTop = 0;
+  }
+
+  function selectRetroPhoto(idx, options) {
+    const photos = (RETRO_DATA && Array.isArray(RETRO_DATA.photos)) ? RETRO_DATA.photos : [];
+    if (!photos.length) return;
+    retroPhotoIdx = Math.max(0, Math.min(photos.length - 1, idx));
+    const item = photos[retroPhotoIdx];
+
+    // Progressive Old -> New overlap across Photo 1 (lvl 2) -> Photo 2 (lvl 3) -> Photo 3 (lvl 4)
+    setRetroOverlap(2 + retroPhotoIdx);
+
+    const overlapLabels = ['Old meets new · 1 of 3', 'Blooming closer · 2 of 3', 'Fully overlapped · 3 of 3'];
+    retroOverlapBadge.textContent = overlapLabels[retroPhotoIdx] || `Memory ${retroPhotoIdx + 1} of ${photos.length}`;
+
+    Array.from(retroPolaroidStrip.children).forEach((btn, i) => {
+      const active = i === retroPhotoIdx;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    retroSpotlightImg.classList.remove('is-flashing');
+    if (item.image) {
+      retroSpotlightImg.src = item.image;
+    }
+    retroSpotlightImg.alt = item.alt || '';
+    retroSpotlightImg.style.objectPosition = item.position || '50% 50%';
+    retroSpotlightCap.textContent = item.caption || '';
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && item.flashReveal && (!options || options.flash !== false)) {
+      void retroSpotlightImg.offsetWidth;
+      retroSpotlightImg.classList.add('is-flashing');
+    }
+
+    retroPhotoPrev.textContent = retroPhotoIdx === 0 ? '← Back to Reasons' : '← Previous photo';
+    retroPhotoNext.textContent = retroPhotoIdx === photos.length - 1 ? 'Open the Envelope →' : 'Next photo →';
+  }
+
+  function releaseRetroBirds() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = retroEnvelopeBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const colors = ['#74c6ff', '#ff7aa2', '#bce5ff', '#ff9eb9'];
+
+    for (let i = 0; i < 16; i++) {
+      const bird = document.createElement('div');
+      bird.className = 'retro-bird';
+      const color = colors[i % colors.length];
+      bird.innerHTML =
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="' + color + '">' +
+        '<path d="M23.6,11.3c-2.8-1.5-6.1-2.9-9.1-3.6c-0.8-0.2-1.7-0.4-2.5-0.4c-0.8,0-1.7,0.2-2.5,0.4c-3,0.8-6.3,2.1-9.1,3.6C0.1,11.5,0,11.8,0,12.1c0,0.3,0.1,0.5,0.4,0.6c0.5,0.3,1.1,0.4,1.6,0.4c1.6,0,3.3-0.7,4.8-1.5c1.5-0.8,3-1.8,4.1-2.9c0.3,0.8,0.7,1.5,1.1,2.1c0.1,0.1,0.1,0.2,0.2,0.3v6.7c0,0.6,0.5,1,1,1h0.9c0.6,0,1-0.5,1-1v-6.7c0.1-0.1,0.1-0.2,0.2-0.3c0.4-0.6,0.8-1.3,1.1-2.1c1.1,1.1,2.6,2,4.1,2.9c1.5,0.8,3.2,1.5,4.8,1.5c0.5,0,1.1-0.1,1.6-0.4c0.3-0.1,0.4-0.4,0.4-0.6C24,11.8,23.9,11.5,23.6,11.3z"/>' +
+        '</svg>';
+      bird.style.left = cx + 'px';
+      bird.style.top = cy + 'px';
+      bird.style.setProperty('--bx', ((Math.random() - 0.5) * 620).toFixed(0) + 'px');
+      bird.style.setProperty('--by', (-180 - Math.random() * 360).toFixed(0) + 'px');
+      bird.style.setProperty('--br', ((Math.random() - 0.5) * 76).toFixed(0) + 'deg');
+      const dur = 1.5 + Math.random() * 1.3;
+      bird.style.setProperty('--dur', dur.toFixed(2) + 's');
+      document.body.appendChild(bird);
+      setTimeout(() => bird.remove(), dur * 1000 + 80);
+    }
+  }
+
+  function startRetroConfetti() {
+    if (!retroConfetti || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stopRetroConfetti();
+    retroConfetti.hidden = false;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    retroConfetti.width = Math.floor(W * dpr);
+    retroConfetti.height = Math.floor(H * dpr);
+    const ctx = retroConfetti.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const palette = ['#6ec5ff', '#3d8fd0', '#ffffff', '#ffe082', '#ff8fb1', '#a8deff'];
+    const particles = [];
+    for (let i = 0; i < 110; i++) {
+      const fromLeft = i % 2 === 0;
+      particles.push({
+        x: fromLeft ? rnd(W * 0.08, W * 0.34) : rnd(W * 0.66, W * 0.92),
+        y: rnd(-40, H * 0.18),
+        vx: rnd(-3.4, 3.4),
+        vy: rnd(1.8, 5.2),
+        w: rnd(6, 11),
+        h: rnd(4, 8),
+        rot: rnd(0, Math.PI * 2),
+        vrot: rnd(-0.18, 0.18),
+        color: palette[i % palette.length],
+        life: rnd(1.8, 3.4)
+      });
+    }
+    const startTs = performance.now();
+    function frame(now) {
+      const elapsed = (now - startTs) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      let alive = 0;
+      for (const p of particles) {
+        if (elapsed > p.life) continue;
+        alive++;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.rot += p.vrot;
+        const alpha = Math.max(0, 1 - Math.max(0, elapsed - (p.life - 0.7)) / 0.7);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (alive > 0 && !retroPage.hidden) {
+        retroConfettiRaf = requestAnimationFrame(frame);
+      } else {
+        stopRetroConfetti();
+      }
+    }
+    retroConfettiRaf = requestAnimationFrame(frame);
+  }
+
+  function dodgeRetroNoBtn() {
+    if (!retroNoBtn || retroStageFinale.hidden || !retroCelebrateBox.hidden) return;
+    if (retroNoBtn.parentNode !== retroPage) {
+      retroPage.appendChild(retroNoBtn);
+    }
+    const pad = 16;
+    const bw = retroNoBtn.offsetWidth || 76;
+    const bh = retroNoBtn.offsetHeight || 36;
+    const minY = 64;
+    const maxX = Math.max(pad, window.innerWidth - bw - pad);
+    const maxY = Math.max(minY, window.innerHeight - bh - 96);
+    const rx = Math.floor(pad + Math.random() * Math.max(1, maxX - pad));
+    const ry = Math.floor(minY + Math.random() * Math.max(1, maxY - minY));
+    retroNoBtn.style.position = 'fixed';
+    retroNoBtn.style.left = rx + 'px';
+    retroNoBtn.style.top = ry + 'px';
+    retroNoBtn.style.zIndex = '25';
+  }
+
+  function syncRetroUI() {
+    if (!RETRO_DATA) return;
+    const promptStr = RETRO_DATA.promptText || 'wanna see it again?';
+    if (finaleGlitchBtn) finaleGlitchBtn.setAttribute('data-text', promptStr);
+    if (finaleGlitchText) finaleGlitchText.textContent = promptStr;
+    if (retroWindowTitle) retroWindowTitle.textContent = RETRO_DATA.windowTitle || 'Keepsake.exe';
+    if (retroBootLabel) retroBootLabel.textContent = RETRO_DATA.bootLabel || 'Loading…';
+
+    const ice = RETRO_DATA.icebreaker || {};
+    if (retroCheckinText) retroCheckinText.textContent = ice.checkinText || '';
+    if (retroCheckinYes) retroCheckinYes.textContent = ice.yesLabel || 'Yes';
+    if (retroCheckinNo) retroCheckinNo.textContent = ice.noLabel || 'No';
+    if (retroShutdownTitle) retroShutdownTitle.textContent = ice.shutdownTitle || '';
+    if (retroShutdownSub) retroShutdownSub.textContent = ice.shutdownSub || '';
+    if (retroShutdownRet) retroShutdownRet.textContent = ice.shutdownReturn || 'Go back';
+
+    const pi = RETRO_DATA.photosIntro || {};
+    if (retroPhotosHeading) retroPhotosHeading.textContent = pi.heading || 'Together';
+    if (retroPhotosSub) retroPhotosSub.textContent = pi.subtitle || '';
+
+    retroPolaroidStrip.innerHTML = '';
+    const photos = Array.isArray(RETRO_DATA.photos) ? RETRO_DATA.photos : [];
+    photos.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'retro-polaroid';
+      btn.dataset.idx = String(idx);
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+      const img = document.createElement('img');
+      img.className = 'retro-polaroid-img';
+      if (p.image) img.src = p.image;
+      img.alt = p.alt || '';
+      img.style.objectPosition = p.position || '50% 50%';
+      const cap = document.createElement('span');
+      cap.className = 'retro-polaroid-cap';
+      cap.textContent = p.label || ('Photo ' + (idx + 1));
+      btn.appendChild(img);
+      btn.appendChild(cap);
+      btn.addEventListener('click', () => selectRetroPhoto(idx, { flash: true }));
+      retroPolaroidStrip.appendChild(btn);
+    });
+
+    const env = RETRO_DATA.envelope || {};
+    if (retroEnvHeading) retroEnvHeading.textContent = env.heading || '';
+    if (retroEnvSub) retroEnvSub.textContent = env.subtitle || '';
+    if (retroLetterIntro) retroLetterIntro.textContent = env.intro || '';
+    if (retroOpenMoreBtn) retroOpenMoreBtn.textContent = env.openMoreLabel || 'Open More';
+    if (retroToFinaleBtn) retroToFinaleBtn.textContent = env.nextLabel || 'Continue →';
+    retroLetterMore.innerHTML = '';
+    if (Array.isArray(env.paragraphs)) {
+      env.paragraphs.forEach(text => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        retroLetterMore.appendChild(p);
+      });
+    }
+
+    const fin = RETRO_DATA.finale || {};
+    if (retroFinaleQ) retroFinaleQ.textContent = fin.question || '';
+    if (retroYesBtn) retroYesBtn.textContent = fin.yesLabel || 'Yes';
+    if (retroNoBtn) retroNoBtn.textContent = fin.noLabel || 'No';
+    if (retroCelebrateTit) retroCelebrateTit.textContent = fin.celebrationTitle || '';
+    if (retroCelebrateSub) retroCelebrateSub.textContent = fin.celebrationSub || '';
+  }
+
+  function openRetro(options) {
+    const opts = options || {};
+    buildRetroOverlapFlorals();
+    clearRetroEffects();
+    clearBlueBloom();
+    clearFinaleScene();
+    activeMemorySlot = null;
+
+    if (opts.updateHistory !== false) {
+      pushRouteHash('#retro');
+    }
+
+    hideCornerVines();
+    stage.hidden = true;
+    stage.inert = true;
+    controlsEl.hidden = true;
+    controlsEl.inert = true;
+    memoryPage.hidden = true;
+    memoryPage.inert = true;
+    finalePage.hidden = true;
+    finalePage.inert = true;
+    finalePage.classList.remove('is-entering', 'is-playing', 'settled');
+
+    retroFactGroupIdx = 0;
+    retroFactsShowAll = false;
+    retroPhotoIdx = 0;
+    retroPage.hidden = false;
+    retroPage.inert = false;
+    retroPage.scrollTop = 0;
+    showRetroStage('boot');
+    if (retroBootSkip && typeof retroBootSkip.focus === 'function') {
+      retroBootSkip.focus({ preventScroll: true });
+    }
+  }
+
+  function triggerGlitchToRetro() {
+    if (!vaultUnlocked || !RETRO_DATA) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      openRetro({ updateHistory: true });
+      return;
+    }
+    clearRetroEffects();
+    glitchCurtain.classList.remove('active');
+    void glitchCurtain.offsetWidth;
+    glitchCurtain.classList.add('active');
+    glitchMidTimer = setTimeout(() => {
+      glitchMidTimer = null;
+      openRetro({ updateHistory: true });
+      glitchCurtain.classList.add('active');
+    }, 360);
+    glitchEndTimer = setTimeout(() => {
+      glitchEndTimer = null;
+      glitchCurtain.classList.remove('active');
+    }, 820);
+  }
+
+  function closeRetro(target, options) {
+    const opts = options || {};
+    clearRetroEffects();
+    retroPage.hidden = true;
+    retroPage.inert = true;
+    if (target === 'finale') {
+      openFinale({ updateHistory: opts.updateHistory !== false });
+      return;
+    }
+    if (opts.updateHistory !== false) {
+      pushRouteHash('');
+    }
+    const targetDeckSlot = lastOpenedSlot || 1;
+    setDeckTopSlot(targetDeckSlot);
+    stage.hidden = false;
+    stage.inert = false;
+    controlsEl.hidden = false;
+    controlsEl.inert = false;
+    showSettledHeart();
+    syncDeckOrderUI();
+    const returnCard = galleryTiles.find(t => Number(t.dataset.slot) === targetDeckSlot);
+    if (returnCard && typeof returnCard.focus === 'function') {
+      returnCard.focus({ preventScroll: true });
+    }
+  }
+
+  // Wire up Glitch Portal & Remastered Retro events
+  if (finaleGlitchBtn) {
+    finaleGlitchBtn.addEventListener('click', () => triggerGlitchToRetro());
+  }
+  retroBackHeart.addEventListener('click', () => closeRetro('heart', { updateHistory: true }));
+  retroCloseBtn.addEventListener('click', () => closeRetro('heart', { updateHistory: true }));
+  retroBackFinale.addEventListener('click', () => closeRetro('finale', { updateHistory: true }));
+  retroMinBtn.addEventListener('click', () => closeRetro('finale', { updateHistory: true }));
+
+  retroBootSkip.addEventListener('click', () => showRetroStage('ice'));
+
+  function attachTrickBtn(btn, idx) {
+    const getOrig = () => (RETRO_DATA && RETRO_DATA.icebreaker && RETRO_DATA.icebreaker.buttons && RETRO_DATA.icebreaker.buttons[idx]) || (idx === 0 ? 'Hi' : 'Hello');
+    const getTrick = () => (RETRO_DATA && RETRO_DATA.icebreaker && RETRO_DATA.icebreaker.trickText) || '!';
+    btn.addEventListener('pointerenter', () => {
+      btn.textContent = getTrick();
+      btn.classList.add('is-tricked');
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.textContent = getOrig();
+      btn.classList.remove('is-tricked');
+    });
+    btn.addEventListener('click', () => {
+      const ice = (RETRO_DATA && RETRO_DATA.icebreaker) || {};
+      retroIceHeading.textContent = ice.revealHeading || '';
+      retroIcePrankRow.hidden = true;
+      retroIceCheckin.hidden = false;
+      retroShutdownBox.hidden = true;
+    });
+  }
+  attachTrickBtn(retroTrickA, 0);
+  attachTrickBtn(retroTrickB, 1);
+
+  retroCheckinYes.addEventListener('click', () => {
+    retroFactGroupIdx = 0;
+    retroFactsShowAll = false;
+    showRetroStage('facts');
+  });
+  retroCheckinNo.addEventListener('click', () => {
+    retroIceCheckin.hidden = true;
+    retroShutdownBox.hidden = false;
+  });
+  retroShutdownRet.addEventListener('click', () => {
+    retroShutdownBox.hidden = true;
+    retroIceCheckin.hidden = false;
+  });
+
+  retroFactsToggle.addEventListener('click', () => {
+    retroFactsShowAll = !retroFactsShowAll;
+    renderRetroFacts();
+  });
+  retroFactsPrev.addEventListener('click', () => {
+    if (retroFactGroupIdx > 0) {
+      retroFactGroupIdx--;
+      renderRetroFacts();
+    }
+  });
+  retroFactsNext.addEventListener('click', () => {
+    const groups = (RETRO_DATA && RETRO_DATA.factGroups) || [];
+    if (retroFactsShowAll || retroFactGroupIdx >= groups.length - 1) {
+      retroPhotoIdx = 0;
+      showRetroStage('photos');
+    } else {
+      retroFactGroupIdx++;
+      renderRetroFacts();
+    }
+  });
+
+  retroPhotoPrev.addEventListener('click', () => {
+    if (retroPhotoIdx > 0) {
+      selectRetroPhoto(retroPhotoIdx - 1, { flash: true });
+    } else {
+      showRetroStage('facts');
+    }
+  });
+  retroPhotoNext.addEventListener('click', () => {
+    const photos = (RETRO_DATA && RETRO_DATA.photos) || [];
+    if (retroPhotoIdx < photos.length - 1) {
+      selectRetroPhoto(retroPhotoIdx + 1, { flash: true });
+    } else {
+      showRetroStage('envelope');
+    }
+  });
+
+  retroEnvelopeBtn.addEventListener('click', () => {
+    if (retroEnvelopeOpen) return;
+    retroEnvelopeOpen = true;
+    retroEnvelopeBtn.classList.add('is-open');
+    retroEnvSub.hidden = true;
+    releaseRetroBirds();
+    setTimeout(() => {
+      if (!retroPage.hidden && !retroStageEnvelope.hidden) {
+        retroEnvelopeBtn.classList.add('is-compact');
+        retroLetterSheet.hidden = false;
+        retroLetterScroll.scrollTop = 0;
+      }
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420);
+  });
+
+  retroOpenMoreBtn.addEventListener('click', () => {
+    retroLetterMore.hidden = false;
+    retroOpenMoreBtn.hidden = true;
+    retroToFinaleBtn.hidden = false;
+    setTimeout(() => { retroLetterScroll.scrollTop = 54; }, 60);
+  });
+  retroToFinaleBtn.addEventListener('click', () => showRetroStage('finale'));
+
+  retroNoBtn.addEventListener('pointerenter', dodgeRetroNoBtn);
+  retroNoBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    dodgeRetroNoBtn();
+  });
+  retroYesBtn.addEventListener('click', () => {
+    resetRetroNoButton();
+    retroNoBtn.hidden = true;
+    retroQuestionBox.hidden = true;
+    retroCelebrateBox.hidden = false;
+    startRetroConfetti();
+  });
+  retroDoneHeart.addEventListener('click', () => closeRetro('heart', { updateHistory: true }));
+  retroDoneFinale.addEventListener('click', () => closeRetro('finale', { updateHistory: true }));
+  retroDoneReplay.addEventListener('click', () => openRetro({ updateHistory: false }));
+
   memoryStepDots.forEach(dot => {
     dot.addEventListener('click', function () {
       const targetSlot = Number(dot.dataset.step);
@@ -4565,7 +6598,10 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !overlay.classList.contains('hidden')) return;
-    if (!finalePage.hidden) {
+    if (!retroPage.hidden) {
+      e.preventDefault();
+      closeRetro('finale', { updateHistory: true });
+    } else if (!finalePage.hidden) {
       e.preventDefault();
       closeFinale({ updateHistory: true });
     } else if (!memoryPage.hidden) {
@@ -4576,15 +6612,21 @@
 
   function handleRouteChange() {
     if (!overlay.classList.contains('hidden')) return;
+    if (isRetroHash(window.location.hash)) {
+      if (retroPage.hidden && RETRO_DATA) openRetro({ updateHistory: false });
+      return;
+    }
     if (isFinaleHash(window.location.hash)) {
       if (finalePage.hidden) openFinale({ updateHistory: false });
       return;
     }
     const slot = parseMemorySlotFromHash(window.location.hash);
     if (slot !== null) {
-      if (slot !== activeMemorySlot || !finalePage.hidden) {
+      if (slot !== activeMemorySlot || !finalePage.hidden || !retroPage.hidden) {
         openMemory(slot, { updateHistory: false });
       }
+    } else if (!retroPage.hidden) {
+      closeRetro('heart', { updateHistory: false });
     } else if (!finalePage.hidden) {
       closeFinale({ updateHistory: false });
     } else if (activeMemorySlot !== null) {
@@ -4608,6 +6650,10 @@
   function enterExperience() {
     if (experienceEntered) return;
     experienceEntered = true;
+    if (isRetroHash(window.location.hash) && RETRO_DATA) {
+      openRetro({ updateHistory: false });
+      return;
+    }
     if (isFinaleHash(window.location.hash)) {
       openFinale({ updateHistory: false, skipTransition: true });
       return;
@@ -4761,6 +6807,24 @@
           dot.setAttribute('aria-label', labelPrefix + target.title);
         }
       });
+    }
+
+    if (manifest.retro && typeof manifest.retro === 'object') {
+      const retroClone = Object.assign({}, manifest.retro);
+      if (Array.isArray(manifest.retro.photos)) {
+        retroClone.photos = manifest.retro.photos.map(p => {
+          const entry = Object.assign({}, p);
+          if (typeof p.offset === 'number' && typeof p.length === 'number' && p.length > 0) {
+            const imgSlice = plainBytes.slice(blobBaseOffset + p.offset, blobBaseOffset + p.offset + p.length);
+            const blobUrl = URL.createObjectURL(new Blob([imgSlice], { type: p.mime || 'image/jpeg' }));
+            activeBlobUrls.push(blobUrl);
+            entry.image = blobUrl;
+          }
+          return entry;
+        });
+      }
+      RETRO_DATA = retroClone;
+      syncRetroUI();
     }
     syncGalleryTiles();
   }
