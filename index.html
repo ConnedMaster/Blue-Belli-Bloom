@@ -3663,10 +3663,6 @@
     </div>
 
     <div class="finale-glitch-wrap" id="finaleGlitchWrap">
-      <button type="button" class="finale-garden-btn" id="finaleGardenBtn">
-        <span class="finale-garden-icon" aria-hidden="true">✿</span>
-        <span>Walk the Blue Garden</span>
-      </button>
       <button type="button" class="finale-glitch-btn" id="finaleGlitchBtn" data-text="wanna see it again?">
         <span id="finaleGlitchText">wanna see it again?</span>
         <span class="finale-glitch-cursor" aria-hidden="true"></span>
@@ -3819,6 +3815,7 @@
               <div class="retro-btn-row" style="margin-top: 12px;">
                 <button type="button" class="win95-btn is-primary" id="retroOpenMoreBtn">Open More</button>
                 <button type="button" class="win95-btn is-primary" id="retroToFinaleBtn" hidden>Continue →</button>
+                <button type="button" class="win95-btn" id="retroToGardenBtn" hidden>✿ Blue garden</button>
               </div>
             </div>
           </div>
@@ -6356,6 +6353,7 @@
   const retroLetterMore    = document.getElementById('retroLetterMore');
   const retroOpenMoreBtn   = document.getElementById('retroOpenMoreBtn');
   const retroToFinaleBtn   = document.getElementById('retroToFinaleBtn');
+  const retroToGardenBtn   = document.getElementById('retroToGardenBtn');
 
   const retroStageFinale   = document.getElementById('retroStageFinale');
   const retroQuestionBox   = document.getElementById('retroQuestionBox');
@@ -6653,6 +6651,7 @@
       retroLetterMore.hidden = true;
       retroOpenMoreBtn.hidden = false;
       retroToFinaleBtn.hidden = true;
+      if (retroToGardenBtn) retroToGardenBtn.hidden = true;
       return;
     }
 
@@ -7102,9 +7101,13 @@
     retroLetterMore.hidden = false;
     retroOpenMoreBtn.hidden = true;
     retroToFinaleBtn.hidden = false;
+    if (retroToGardenBtn) retroToGardenBtn.hidden = false;
     setTimeout(() => { retroLetterScroll.scrollTop = 54; }, 60);
   });
   retroToFinaleBtn.addEventListener('click', () => showRetroStage('finale'));
+  if (retroToGardenBtn) {
+    retroToGardenBtn.addEventListener('click', () => closeRetro('garden', { updateHistory: true }));
+  }
 
   retroNoBtn.addEventListener('pointerenter', dodgeRetroNoBtn);
   retroNoBtn.addEventListener('click', (e) => {
@@ -7142,7 +7145,6 @@
   };
   let GARDEN_DATA = DEFAULT_GARDEN_DATA;
 
-  const finaleGardenBtn        = document.getElementById('finaleGardenBtn');
   const gardenPage             = document.getElementById('gardenPage');
   const gardenCanvas           = document.getElementById('gardenCanvas');
   const gardenBackHeart        = document.getElementById('gardenBackHeart');
@@ -9287,9 +9289,6 @@
   }
 
   // Wire up Blue Garden events
-  if (finaleGardenBtn) {
-    finaleGardenBtn.addEventListener('click', () => openGarden({ updateHistory: true, reset: true }));
-  }
   if (gardenBackHeart) {
     gardenBackHeart.addEventListener('click', () => closeGarden('heart', { updateHistory: true }));
   }
